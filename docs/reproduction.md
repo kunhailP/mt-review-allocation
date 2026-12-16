@@ -10,7 +10,7 @@ make check
 make figures
 ~~~
 
-The 34 tests cover estimators, exact and approximate calculations, tie handling, shift invariance, the masked comparison, allocation ceilings, review counts and deferrals. To rebuild the main summaries from the included batches, use **make verify**. The underlying commands are
+The 35 tests cover estimators, exact and approximate calculations, tie handling, shift invariance, the masked comparison, allocation ceilings, review counts and deferrals. To rebuild the main summaries from the included batches, use **make verify**. The underlying commands are
 
 ~~~sh
 python src/recheck.py --summarize
@@ -85,6 +85,7 @@ The two shortlists select the top six systems by either mean MQM utility or mean
 | shortlist.csv | Original dispute counts and separate random streams. Figure 2a plots pool_diff and pool_half. The beyond_local_pct column divides errors above the local ceiling by all errors missed by disagreement review. |
 | shortlist_batches.csv.gz | Common source permutations and shared pilot tie coins for overlapping pairs. One row per shortlist, panel, batch and tolerance. |
 | shortlist_common.csv | Replay totals. Figure 2b plots direct_diff and direct_half at one slot per year, draw and tolerance. The local and pool columns instead use dispute counts recomputed on these same draws. |
+| shortlist_wmt24_tolerance.csv | Appendix G, common draws with 6,000 reviews per shortlist at each tolerance. The change is direct minus direction-first recall in percentage points. The paired 95% Monte Carlo interval uses all 24 blocks, including blocks without errors. Combining tolerances weights each change by its error count. |
 | shortlist_panels.csv | Replay by panel. The shared_pairs column counts distinct pairs present in both shortlists. Count each panel once. |
 
 The primary MQM stream is identical in both analyses. Each chrF panel in the replay uses the MQM source permutations. Pilot ties for pairs found only on chrF draw from a separate stream. Pair estimates are checked for exact agreement on all shared pairs before selection. This changes the WMT24 chrF error count from 1,905 in the original run to 2,028 in the replay. Use each row's own denominator.

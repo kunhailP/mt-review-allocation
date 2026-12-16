@@ -103,6 +103,18 @@ def table(df, common):
     return pd.DataFrame(rows)
 
 
+def wmt24_tolerance(d):
+    """Direct minus direction-first recall at one review per WMT24 draw and tolerance."""
+    rows = []
+    for (menu, eps), subset in d[d.year == 24].groupby(['menu', 'eps']):
+        counts = subset.groupby('block')[['errors', 'one_count', 'direction', 'direct']].sum()
+        # Preserve zero-error blocks in the paired ratio calculation.
+        change, half = contrast(counts.direct - counts.direction, counts.errors)
+        rows.append(dict(menu=menu, eps=eps, **counts.sum().to_dict(),
+                         direct_diff=change, lower_mc=change-half, upper_mc=change+half))
+    return pd.DataFrame(rows)
+
+
 def summarize():
     d = pd.read_csv(BATCH)
     keys = ['year','block','eps']
@@ -120,7 +132,8 @@ def summarize():
     assert (by_panel.size()==48).all() and (by_panel.shared_pairs.nunique()==1).all()
     panels = by_panel[counts].sum().join(by_panel.shared_pairs.first()).reset_index()
     for name, result in [('shortlist',table(archived(),False)),
-                         ('shortlist_common',table(d,True)), ('shortlist_panels',panels)]:
+                         ('shortlist_common',table(d,True)), ('shortlist_panels',panels),
+                         ('shortlist_wmt24_tolerance',wmt24_tolerance(d))]:
         result.to_csv(ROOT/(name+'.csv'), index=False, float_format='%.12g')
 
 

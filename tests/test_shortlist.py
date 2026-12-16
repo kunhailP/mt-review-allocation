@@ -48,3 +48,18 @@ class ShortlistTests(unittest.TestCase):
             self.assertAlmostEqual(r.direct_diff,100*(direct-expected)/error)
         self.assertEqual(self.orig.loc['chrf','24'].errors,1905)
         self.assertTrue((self.replay.xs('22-25',level=1).one_count==48000).all())
+
+    def test_wmt24_tolerance(self):
+        t = pd.read_csv('results/shortlist_wmt24_tolerance.csv')
+        self.assertEqual(len(t), 4)
+        self.assertTrue((t.one_count == 6000).all())
+        for menu, expected in [('mqm', [863, 27]), ('chrf', [1679, 349])]:
+            r = t[t.menu == menu].set_index('eps').loc[[.01, .02]]
+            np.testing.assert_array_equal(r.errors, expected)
+            agg = self.replay.loc[menu, '24']
+            for key in ['errors', 'one_count', 'direction', 'direct']:
+                self.assertAlmostEqual(r[key].sum(), agg[key])
+            self.assertAlmostEqual(np.average(r.direct_diff, weights=r.errors), agg.direct_diff)
+        loose = t[(t.menu == 'mqm') & (t.eps == .02)].iloc[0]
+        self.assertEqual((loose.direction, loose.direct), (9, 10))
+        np.testing.assert_allclose([loose.lower_mc, loose.upper_mc], [-16.89, 24.29], atol=.005)
