@@ -10,6 +10,7 @@ verify:
 	$(PYTHON) src/followup.py --summarize
 	$(PYTHON) src/transfer.py --summarize
 	$(PYTHON) src/allocation.py --summarize
+	$(PYTHON) src/shortlist.py --summarize
 	$(MAKE) check figures
 fetch:
 	mkdir -p data
@@ -33,6 +34,7 @@ reproduce:
 	$(PYTHON) src/followup.py --jobs $(JOBS)
 	$(PYTHON) src/transfer.py --jobs $(JOBS)
 	$(PYTHON) src/allocation.py --jobs $(JOBS)
+	$(PYTHON) src/shortlist.py --jobs $(JOBS)
 	$(MAKE) check figures
 summarize:
 	$(PYTHON) src/summarize.py

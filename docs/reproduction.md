@@ -10,7 +10,7 @@ make check
 make figures
 ~~~
 
-The 29 tests cover estimators, exact and approximate calculations, tie handling, shift invariance, the masked comparison, allocation ceilings, review counts and deferrals. To rebuild the main summaries from the included batches, use **make verify**. The underlying commands are
+The 34 tests cover estimators, exact and approximate calculations, tie handling, shift invariance, the masked comparison, allocation ceilings, review counts and deferrals. To rebuild the main summaries from the included batches, use **make verify**. The underlying commands are
 
 ~~~sh
 python src/recheck.py --summarize
@@ -18,6 +18,7 @@ python src/small_queue.py --summarize
 python src/followup.py --summarize
 python src/transfer.py --summarize
 python src/allocation.py --summarize
+python src/shortlist.py --summarize
 make check figures
 ~~~
 
@@ -73,7 +74,22 @@ The original dispute budget supplies 26,677 slots across WMT22–25. The columns
 
 The independent budget assigns one slot to each year, draw and tolerance, totaling 48,000. The direction column gives expected hits after a uniform choice among nonempty directions, followed by selection of the top case. The single column uses direct ranking across all approvals. The one_slots column counts direct selections. This experiment is distinct from the 131,533 reviews used in the one-per-direction appendix.
 
-To regenerate only the revision after preparing the WMT archive, run **python src/allocation.py --jobs 4** with the existing transfer and followup batches in place. The script uses no additional annotation or model inference. The separate supplement can be built with **python docs/package.py supplement.zip** after a full reproduction in the repository.
+To regenerate the allocation diagnostics after preparing the WMT archive, run **python src/allocation.py --jobs 4** with the existing transfer and followup batches in place. The script uses no additional annotation or model inference. The separate supplement can be built with **python docs/package.py supplement.zip** after a full reproduction in the repository.
+
+## Shortlist sensitivity
+
+The two shortlists select the top six systems by either mean MQM utility or mean chrF within a panel. All 15 pairs then use the human criterion for approval and error. Run **python src/shortlist.py --jobs 4** with prepared WMT22–25 panels and the original aggregate batches to replay the comparisons. Run **python src/shortlist.py --summarize** to regenerate the tables from the published batches without WMT data.
+
+| File under results/ | Estimand or unit |
+|---|---|
+| shortlist.csv | Original dispute counts and separate random streams. Figure 2a plots pool_diff and pool_half. The beyond_local_pct column divides errors above the local ceiling by all errors missed by disagreement review. |
+| shortlist_batches.csv.gz | Common source permutations and shared pilot tie coins for overlapping pairs. One row per shortlist, panel, batch and tolerance. |
+| shortlist_common.csv | Replay totals. Figure 2b plots direct_diff and direct_half at one slot per year, draw and tolerance. The local and pool columns instead use dispute counts recomputed on these same draws. |
+| shortlist_panels.csv | Replay by panel. The shared_pairs column counts distinct pairs present in both shortlists. Count each panel once. |
+
+The primary MQM stream is identical in both analyses. Each chrF panel in the replay uses the MQM source permutations. Pilot ties for pairs found only on chrF draw from a separate stream. Pair estimates are checked for exact agreement on all shared pairs before selection. This changes the WMT24 chrF error count from 1,905 in the original run to 2,028 in the replay. Use each row's own denominator.
+
+All contrasts are paired within a shortlist. The pool contrast subtracts local recall from pooled recall at the dispute budget. The direct contrast subtracts the recall of choosing a nonempty direction uniformly first from the recall of ranking all approvals directly. Both use the MetricX gap. Fields ending in _diff and _half give changes and 95% Monte Carlo half-widths in percentage points. Ties and random direction choices are integrated exactly. Period totals overlap year-specific rows. Never sum across these periods.
 
 ## Scope and study history
 

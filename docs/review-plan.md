@@ -39,3 +39,9 @@ For each of COMET and MetricX, compare raw signed gaps, order first, z-scores an
 The 2024 panel results motivated a further descriptive count of the 15 pairs receiving raw-gap reviews per panel. Pair indices are zero-based in the same combination order as the simulator. No exclusions or retuning follow this check.
 
 The pair breakdown suggested an additional check using the full human gap. Count selected cases in which either candidate is acceptable at the current tolerance. This is a label-based diagnostic only. It cannot inform ranking. Record it for both budgets, including both local and pooled dispute counts, and retain every direction.
+
+## Shortlist sensitivity
+
+The MetricX year split was originally evaluated on the MQM shortlist. The archived chrF runs subsequently showed a reversal of the pooling contrast in 2024. The WMT24 common-draw check and its direction were known before integration. We report all four years to show where the reversal occurs. All comparisons here are post hoc.
+
+First reproduce the two original series using their own source streams and their own COMET dispute counts. For a paired sensitivity, reuse the MQM source permutations for the chrF shortlist in each direction and reuse the same pilot tie coin for any shared unordered pair. Compare local and pooled ranking within each shortlist. Separately assign exactly one slot per year, draw and tolerance in each shortlist, comparing a uniform nonempty direction first with direct ranking. Use the same slot counts for this second comparison regardless of disputes. Keep the two shortlist denominators separate. Neither analysis estimates a causal effect of choosing systems by a particular metric.
