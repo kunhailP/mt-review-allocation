@@ -1,10 +1,10 @@
-# Where Should Human Review Go?
+# Which Errors Reach Human Review?
 
 **The Limits of Disagreement-Based Allocation in Machine Translation Evaluation** · SRW research draft
 
 [Read the paper](paper/main.pdf) · [Reproduce the experiments](docs/reproduction.md) · [Inspect the main results](results/transfer.csv) · [View the study design](docs/review-plan.md)
 
-A translation team provisionally approves a system using a sample of human ratings. A second analysis of those same ratings, assisted by COMET, disagrees. Should the team spend its remaining budget on these disagreements? What if another language direction has no disagreements and receives no reviews?
+A translation team can mistakenly approve a system that trails its rival by more than the allowed margin. If the team reviews every approval disputed by a COMET-assisted analysis, a language direction with no disputes receives no reviews. Which wrong approvals can a better ranking reach, and which require moving or adding review slots?
 
 We simulate that choice on **19 WMT panels**. We measure where reviews are available, which approvals they reach, and what happens after a reviewer sees additional ratings.
 
@@ -46,7 +46,9 @@ Each row compares MetricX gap policies within a WMT24 shortlist, in percentage p
 
 **Common draws.** The two lists share source permutations and pilot tie coins on overlapping pairs. Dispute counts remain free to vary (7,719 MQM, 8,037 chrF). With one review per group each list receives 12,000 slots. Direct selection finds 94 of 890 errors on MQM and 788 of 2,028 on chrF. The difference in signs is clearest at the [stricter tolerance](results/shortlist_wmt24_tolerance.csv).
 
-**The same wrong approvals.** After ranking each full shortlist, we count hits on the [641 shared WMT24 errors](results/shortlist_shared.csv), all at the stricter tolerance. Direct selection finds 20 with MQM competitors and 127 with chrF competitors. Choosing the direction uniformly first finds 106 and 129 in expectation. On chrF the aggregate gain comes from the [1,387 errors exclusive to that list](results/shortlist_wmt24_strata.csv). This diagnostic concerns the one-slot rule. It does not identify the cause of the original dispute-budget reversal.
+**The same wrong approvals.** After ranking each full shortlist, we count hits on the [641 shared WMT24 errors](results/shortlist_shared.csv), all at the stricter tolerance. Direct selection finds 20 with MQM competitors and 127 with chrF competitors. Choosing the direction uniformly first finds 106 and 129 in expectation. Among the shared errors, the estimated recall changes for direct versus direction-first selection are −13.42 pp on MQM and −0.31 pp on chrF. Their difference (chrF minus MQM) is **+13.10 pp** (paired 95% Monte Carlo interval, 9.54 to 16.67). The interval for chrF alone spans zero (−3.72 to +3.09 pp).
+
+The observed net gain on chrF comes entirely from the [1,387 errors exclusive to that list](results/shortlist_wmt24_strata.csv). This diagnostic concerns the one-slot rule. It does not identify the cause of the original dispute-budget reversal.
 
 [Original shortlist comparison](results/shortlist.csv) · [Common draws](results/shortlist_common.csv) · [Panel counts](results/shortlist_panels.csv) · [Reproduction guide](docs/reproduction.md#shortlist-sensitivity)
 
