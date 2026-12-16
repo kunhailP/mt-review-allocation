@@ -156,3 +156,29 @@ for ix,(ax,method,title) in enumerate(zip(axes,['COMET_gap','COMET_sign'],['a   
     ax.axvline(0,c=H,lw=.65)
     ax.grid(axis='x',color=G,lw=.6)
 save(fig,'panels')
+
+# Within-year changes at the dispute budget, then the allocation behind the WMT24 loss.
+r = read('allocation').query('method=="MetricX_gap"').set_index('period')
+p = read('allocation_panels').query('method=="MetricX_gap"').set_index('panel')
+fig,(a,b) = plt.subplots(1,2,figsize=(6.45,2.30),gridspec_kw={'wspace':.38})
+a.axvline(0,color=H,lw=.85)
+periods=['22','23','24','25','22-25']
+for i,yr in enumerate(periods):
+    v = r.loc[yr]
+    a.errorbar(v.pooled_diff, i, xerr=v.pooled_half, color=H if i==4 else (C if v.pooled_diff>0 else X),
+               marker='D' if i==4 else 'o', ms=4, capsize=2, lw=1.5)
+a.set_yticks(range(5),['2022','2023','2024','2025','All'])
+a.set(xlim=(-12,17), xticks=[-10,-5,0,5,10,15], ylim=(4.5,-.6), xlabel='Change in recall (pp)',
+      title='a   Effect of pooling by year')
+a.axhline(3.5,ls=':',color=H,lw=.7)
+panel = p.loc[['24_en-de','24_en-es','24_ja-zh']]
+for i,(col,clr,label) in enumerate([('slots',H,'Local'),('assigned',C,'Pooled'),('errors',X,'Errors')]):
+    b.barh(np.arange(3)+(i-1)*.23,100*panel[col]/panel[col].sum(),height=.19,color=clr,label=label)
+b.set_yticks(range(3),['en–de','en–es','ja–zh'])
+b.set(xlim=(0,100),ylim=(2.48,-.92),xlabel='Share of WMT24 total (%)',title='b   Where the slots go in 2024')
+b.legend(loc='upper right',fontsize=6.8,ncol=3,handlelength=.85,handletextpad=.35,columnspacing=.8)
+for axis in (a,b):
+    axis.grid(axis='x',color=G,lw=.6)
+    axis.tick_params(axis='y',length=0)
+fig.savefig('docs/metricx.png',dpi=200,bbox_inches='tight',pad_inches=.12)
+save(fig,'metricx')

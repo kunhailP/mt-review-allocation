@@ -10,13 +10,14 @@ make check
 make figures
 ~~~
 
-The 22 tests cover estimators, exact and approximate calculations, tie handling, shift invariance, the masked comparison, allocation ceilings, review counts and deferrals. To rebuild the main summaries from the included batches, use **make verify**. The underlying commands are
+The 29 tests cover estimators, exact and approximate calculations, tie handling, shift invariance, the masked comparison, allocation ceilings, review counts and deferrals. To rebuild the main summaries from the included batches, use **make verify**. The underlying commands are
 
 ~~~sh
 python src/recheck.py --summarize
 python src/small_queue.py --summarize
 python src/followup.py --summarize
 python src/transfer.py --summarize
+python src/allocation.py --summarize
 make check figures
 ~~~
 
@@ -54,8 +55,28 @@ In followup.csv matched_hits uses the local dispute count. The columns review, r
 
 Methods ending in _bound use the assisted upper limit. Those ending in _gap use the signed mean metric difference. Those ending in _sign use a positive objection first, then the human limit. The assisted COMET limit must recover the exact original dispute set both before and after pooling. The code checks this identity. Other collection labels and methods in legacy tables have their own denominators.
 
+## Matched and fixed review budgets
+
+The post-hoc analysis in src/allocation.py reconstructs all eleven primary panels from the same shared permutations, tie coins and system shortlists. It checks seven overlapping policies against the original tables in every year, batch and tolerance. The historical risk fits use only WMT22–23 approvals. The later panels had already been inspected. Historical results describe transfer to those fixed panels. Monte Carlo errors condition on the fitted coefficients.
+
+| File under results/ | How to read it |
+|---|---|
+| ceilings.csv | Subtract hits from errors. The result equals rerank + reallocate + residual. The no_slots column is a subset of residual. |
+| allocation.csv | Year and period totals. Use 22-25 for all four years. Percentage fields use a scale of 0 to 100. The columns ending in _diff and _half are paired recall changes and 95% Monte Carlo half-widths in percentage points. |
+| allocation_batches.csv.gz | Panel by batch, tolerance and method. Each group shares its review budget. Never sum copies across methods. |
+| allocation_panels.csv | For each direction, slots is the original budget, assigned is its share after pooling, and gain and loss are the positive and negative changes in inclusion weight on wrong approvals. |
+| allocation_pairs.csv | Pooled counts by unordered system pair for the raw COMET and MetricX gaps. Pair indices follow the zero-based combination order in followup.draws. Rebuilding this file requires a replay. |
+| historical_fit.csv | Logistic coefficients on the original scale of human limit minus tolerance and signed metric gap. Refit only in the full run. |
+| costs.csv | Pooled COMET order first minus pooled MetricX gap. Negative roots are outside the nonnegative cost range. A positive root is a pairwise comparison, conditional on equal costs per slot. |
+
+The original dispute budget supplies 26,677 slots across WMT22–25. The columns local and pooled count errors retrieved with this budget. Subtract local_both or pooled_both from slots to count reviews in which the two systems differ by more than the human tolerance. These are diagnostic quantities measured after selection. Fields removed, delayed and pairs describe the pooled second look.
+
+The independent budget assigns one slot to each year, draw and tolerance, totaling 48,000. The direction column gives expected hits after a uniform choice among nonempty directions, followed by selection of the top case. The single column uses direct ranking across all approvals. The one_slots column counts direct selections. This experiment is distinct from the 131,533 reviews used in the one-per-direction appendix.
+
+To regenerate only the revision after preparing the WMT archive, run **python src/allocation.py --jobs 4** with the existing transfer and followup batches in place. The script uses no additional annotation or model inference. The separate supplement can be built with **python docs/package.py supplement.zip** after a full reproduction in the repository.
+
 ## Scope and study history
 
 The intervals quantify Monte Carlo error on fixed panels. The order-first policy and transfers are exploratory. The primary analysis does not evaluate future raters or simultaneous coverage. WMT21 English–Russian uses a different scale. docs/review-plan.md separates the initial comparison and the changes made after seeing the results. docs/masked-reading.md, the matching CSV and docs/label-map.json record the partial method masking and key. Earlier plans in docs/design.md and docs/replication-plan.md refer to earlier stages. None is a public preregistration.
 
-The [included license](../LICENSE) covers project code. WMT releases, individual metrics and the [ACL style files](https://github.com/acl-org/acl-style-files) retain their own terms. ChatGPT and Codex contributed substantially to study design, mathematical analysis, implementation, checking, writing and figures.
+The [included license](../LICENSE) covers project code. WMT releases, individual metrics and the [ACL style files](https://github.com/acl-org/acl-style-files) retain their own terms.

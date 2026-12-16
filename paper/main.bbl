@@ -1,4 +1,4 @@
-\begin{thebibliography}{28}
+\begin{thebibliography}{30}
 \providecommand{\natexlab}[1]{#1}
 
 \bibitem[{Angelopoulos et~al.(2023{\natexlab{a}})Angelopoulos, Bates,
@@ -121,6 +121,14 @@ Mingqi Gao, Anthony Sicilia, and Weiyan Shi. 2026.
   Natural Language Processing}, pages 19215--19254, Budapest, Hungary.
   Association for Computational Linguistics.
 
+\bibitem[{Griesbeck and Geierhos(2026)}]{griesbeck-geierhos-2026-aggree}
+Lena Griesbeck and Michaela Geierhos. 2026.
+\newblock \href {https://doi.org/10.18653/2026.wmt-main.97} {{AGGREE}: An
+  aggregation-grounded challenge set for segment-level {MT} metric evaluation}.
+\newblock In \emph{Proceedings of the Eleventh Conference on Machine
+  Translation}, pages 1644--1651, Budapest, Hungary. Association for
+  Computational Linguistics.
+
 \bibitem[{Juraska et~al.(2024)Juraska, Deutsch, Finkelstein, and
   Freitag}]{juraska-etal-2024-metricx}
 Juraj Juraska, Daniel Deutsch, Mara Finkelstein, and Markus Freitag. 2024.
@@ -158,6 +166,15 @@ Tom Kocmi, Christian Federmann, Roman Grundkiewicz, Marcin Junczys-Dowmunt,
   ship: An extensive evaluation of automatic metrics for machine translation}.
 \newblock In \emph{Proceedings of the Sixth Conference on Machine Translation},
   pages 478--494, Online. Association for Computational Linguistics.
+
+\bibitem[{Kocmi et~al.(2024)Kocmi, Zouhar, Federmann, and
+  Post}]{kocmi-etal-2024-navigating}
+Tom Kocmi, Vil{\'e}m Zouhar, Christian Federmann, and Matt Post. 2024.
+\newblock \href {https://doi.org/10.18653/v1/2024.acl-long.110} {Navigating the
+  metrics maze: Reconciling score magnitudes and accuracies}.
+\newblock In \emph{Proceedings of the 62nd Annual Meeting of the {A}ssociation
+  for {C}omputational {L}inguistics (Volume 1: Long Papers)}, pages 1999--2014,
+  Bangkok, Thailand. Association for Computational Linguistics.
 
 \bibitem[{Lavie et~al.(2025)Lavie, Hanneman, Agrawal, Kanojia, Lo, Zouhar,
   Blain, Zerva, Avramidis, Deoghare, Sindhujan, Wang, Adelani, Thompson, Kocmi,

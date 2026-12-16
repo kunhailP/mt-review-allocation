@@ -29,3 +29,13 @@ The singleton comparisons use much more capacity than the dispute policy. Reuse 
 
 ## Negative control for priority
 Include uniform random review of eligible approvals inside each list at both allocations. Use exact inclusion probabilities. Compare second-look deferrals in simulation batches against local dispute review, retaining both types of deferral.
+
+## Post-hoc revision after examining yearly results
+
+Prior to replay, the three-part split, the decline in pooled MetricX gap on WMT24–25, the pooled singleton counts and the example cost threshold were already known. Reconstruct the shared draws for all primary years. For one review per year, draw and tolerance, integrate uniformly over nonempty directions, then over top-ranked ties in the selected direction. Compare with the best case in the whole group. Use the same scores and exact same number of reviews. Retain the earlier one-per-direction results separately.
+
+For each of COMET and MetricX, compare raw signed gaps, order first, z-scores and mid-percentiles. Use a symmetric reference distribution containing the two orientations of all 15 comparisons in each panel. It uses only metric values on the given shortlist. Scaling should leave local rankings unchanged. Check how many errors the local winners could reach with perfect selection of a direction, and where pooled selections go. Include a historical score fitted on WMT22–23 approvals only, using human slack and the signed gap. It is an exploratory transfer check on already inspected years. Report both one-slot and dispute-count results. The decision-theoretic comparison uses equal per-review cost and reports item counts separately. No new human judgments or uninspected panels enter this revision.
+
+The 2024 panel results motivated a further descriptive count of the 15 pairs receiving raw-gap reviews per panel. Pair indices are zero-based in the same combination order as the simulator. No exclusions or retuning follow this check.
+
+The pair breakdown suggested an additional check using the full human gap. Count selected cases in which either candidate is acceptable at the current tolerance. This is a label-based diagnostic only. It cannot inform ranking. Record it for both budgets, including both local and pooled dispute counts, and retain every direction.

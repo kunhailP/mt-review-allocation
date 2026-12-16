@@ -9,6 +9,7 @@ verify:
 	$(PYTHON) src/small_queue.py --summarize
 	$(PYTHON) src/followup.py --summarize
 	$(PYTHON) src/transfer.py --summarize
+	$(PYTHON) src/allocation.py --summarize
 	$(MAKE) check figures
 fetch:
 	mkdir -p data
@@ -31,6 +32,7 @@ reproduce:
 	$(PYTHON) src/small_queue.py --jobs $(JOBS)
 	$(PYTHON) src/followup.py --jobs $(JOBS)
 	$(PYTHON) src/transfer.py --jobs $(JOBS)
+	$(PYTHON) src/allocation.py --jobs $(JOBS)
 	$(MAKE) check figures
 summarize:
 	$(PYTHON) src/summarize.py

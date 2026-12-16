@@ -7,7 +7,8 @@ import pandas as pd
 from scipy.stats import t
 from followup import draws,assess
 
-def run(task):
+def shared_batches(task):
+    """Generate exactly the same shared source permutations for both analyses."""
     files,menu,year=task
     states=[]
     for f in files:
@@ -18,14 +19,20 @@ def run(task):
             a,c=d['values'],d['codes']
         top=sorted(np.argsort(-a[int(menu=='chrf')].mean(0),kind='stable')[:6].tolist())
         states.append((rng,a,c,top))
-    group='WMT'+year[:2] if year.startswith(('20','21')) else 'WMT22-25'
-    names=['chrF','COMET','MetricX'][:len(a)-1]
-    rec=[]
     for b in range(24):
         stack=[]
         for rng,a,c,top in states:
             order=rng.permuted(np.broadcast_to(np.arange(len(c)),(250,len(c))),axis=1)
             stack.append(draws(a,c,top,order,rng.choice([-1,1],(15,250))))
+        yield b, stack
+
+
+def run(task):
+    files,menu,year=task
+    group='WMT'+year[:2] if year.startswith(('20','21')) else 'WMT22-25'
+    names=['chrF','COMET','MetricX'][:2 if year.startswith(('20','21.')) else 3]
+    rec=[]
+    for b, stack in shared_batches(task):
         merged=np.concatenate(stack,axis=-1)
         for ep in [.01,.02]:
             for item in assess(merged,ep,names):
