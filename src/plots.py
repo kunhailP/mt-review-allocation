@@ -112,24 +112,25 @@ for ax,col,title in [(a,'gross','a   Total correct switches'),(b,'net','b   Net 
 a.legend(loc='upper left',fontsize=7.6,handlelength=1,handletextpad=.2)
 save(fig,'joint')
 
-# Review allocation and recovery. Plot exact counts as shares of all wrong approvals.
+# Review allocation and recovery. Partition the errors missed by the dispute policy.
 data=read('transfer').query('menu=="mqm" & selection=="all" & method=="COMET_sign"').set_index('group')
 fig,(a,b)=plt.subplots(1,2,figsize=(6.3,2.02),gridspec_kw={'wspace':.38,'width_ratios':[1,1.18]})
 yr=['WMT22-25','WMT21','WMT20']
 labs=['22–25','21','20']
-colors=[C,'#93c5bf','#dedfe3']
+colors=[C,'#99cfcc','#dedfe3']
 for y,g in enumerate(yr):
     d=data.loc[g]
-    v=np.array([d.disputed_errors,d.local_max-d.disputed_errors,d.errors-d.local_max])/d.errors*100
+    missed=d.errors-d.disputed_errors
+    v=100*np.array([d.local_max-d.disputed_errors,d.pool_max-d.local_max,d.errors-d.pool_max])/missed
     start=0
     for ix,t in enumerate(v):
         a.barh(y,t,left=start,height=.60,color=colors[ix])
-        a.text(start+t/2,y,f'{t:.0f}',color='white' if ix==0 else '#19374a',ha='center',va='center',fontsize=8)
+        a.text(start+t/2,y,f'{t:.1f}',color='white' if ix==0 else '#19374a',ha='center',va='center',fontsize=7.2)
         start+=t
 a.set_yticks(range(3),labs)
 a.set_xlim(0,100)
 a.invert_yaxis()
-a.set(xlabel='Share of wrong approvals (%)',title='a   Limits of local review')
+a.set(xlabel='Share of missed errors (%)',title='a   Limits of review capacity')
 for y,g in enumerate(yr):
     d=data.loc[g]
     yy=np.array([d.disputed_errors,d.local_hits,d.pool_hits])/d.errors*100

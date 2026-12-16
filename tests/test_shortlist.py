@@ -63,3 +63,26 @@ class ShortlistTests(unittest.TestCase):
         loose = t[(t.menu == 'mqm') & (t.eps == .02)].iloc[0]
         self.assertEqual((loose.direction, loose.direct), (9, 10))
         np.testing.assert_allclose([loose.lower_mc, loose.upper_mc], [-16.89, 24.29], atol=.005)
+
+    def test_wmt24_error_partition_after_ranking(self):
+        d = pd.read_csv('results/shortlist_wmt24_strata.csv')
+        for menu, expected in [('mqm', (641, 106, 20)), ('chrf', (641, 129, 127))]:
+            part = d[d.menu == menu].set_index('subset')
+            fields = ['errors','direction','direct']
+            self.assertEqual(tuple(part.loc['shared', fields]), expected)
+            np.testing.assert_allclose(part[fields].sum(), self.replay.loc[menu, '24'][fields])
+            self.assertAlmostEqual(np.average(part.direct_diff, weights=part.errors),
+                                   self.replay.loc[menu, '24'].direct_diff)
+        batches = pd.read_csv('results/shortlist_batches.csv.gz')
+        self.assertEqual(batches.query('year==24 and eps==0.02').shared_errors.sum(), 0)
+        for field in ('errors','direction','direct'):
+            self.assertTrue((batches['shared_'+field] <= batches[field]+1e-9).all())
+
+    def test_paired_inclusion_across_shortlists(self):
+        d = pd.read_csv('results/shortlist_shared.csv').set_index('year')
+        np.testing.assert_allclose(d.direct_diff-d.direction_diff, d.contrast_diff)
+        row = d.loc[24]
+        self.assertAlmostEqual(row.direct_diff, 100*(127-20)/641)
+        self.assertAlmostEqual(row.contrast_diff, 100*((127-129)-(20-106))/641)
+        np.testing.assert_allclose(row.contrast_diff + np.array([-1,1])*row.contrast_half,
+                                   [9.54,16.67], atol=.005)

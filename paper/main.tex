@@ -14,19 +14,19 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-When an automatic metric changes the outcome of a human evaluation, a translation team may reopen the disputed approval. Counting disputes also determines how many reviews each language direction receives. We simulate this policy on 19 WMT panels. On WMT22--25, even perfect ranking within directions would leave 84.4\% of missed errors unreachable when human ratings select the systems and 86.7\% when chrF selects them. Yet the benefit of sharing review slots depends on which systems compete. On WMT24, pooling reviews ranked by MetricX score gaps lowers error recall by 7.42 percentage points on the human shortlist and raises it by 6.77 points on the chrF shortlist. With shared source samples and one review per group, the signs differ at the stricter tolerance. At the looser tolerance, the effect on the human shortlist is uncertain. Two pairs receive 46\% of pooled WMT24 reviews on the human shortlist. Neither appears on the chrF shortlist. We show how to distinguish limits on review capacity from the performance of a particular ranking.
+A translation team can revisit every approval that a metric-assisted analysis would withhold. This rule also assigns review slots to language directions. How many errors could the team find by moving those reviews? We simulate provisional approvals on 19 WMT panels. On WMT22--25, disagreement review missed 4,046 wrong approvals among systems shortlisted by human ratings (MQM). Perfect ranking within directions could recover 631. Sharing slots across directions in the same evaluation could recover at most 857 more. Even with perfect selection, 2,558 misses (63.2\%) would remain beyond the pooled budget. We then rank approvals by how strongly MetricX favors the rival system. On WMT24, sharing each shortlist's dispute budget across directions instead of keeping reviews local lowered error recall by 7.42 percentage points on the MQM shortlist and raised it by 6.77 points on a shortlist selected by chrF. The systems under evaluation determine both which approvals compete for review and which errors count toward recall.
 \end{abstract}
 
 \section{Introduction}
-Suppose a team compares six machine translation (MT) systems in several language directions. It has provisionally approved a candidate in some of the fifteen comparisons per direction. Human ratings are expensive, and the team has time to revisit only a few approvals. Which ones should it choose?
+A team has compared six machine translation (MT) systems in several language directions. In each direction, it has provisionally approved a candidate in some of the fifteen pairwise comparisons. It can afford a second look at only a few approvals. Which should it revisit?
 
-Disagreement offers an observable trigger. In MT research, \citet{griesbeck-geierhos-2026-aggree} use disagreements to select difficult segments for metric diagnosis. We study a related choice at the system level. A team can recompute each approval using an automatic metric alongside the original human ratings. Sending every disputed approval to review requires no training labels for error prediction, no score calibration across languages and no new ratings to generate the list. We use this as a transparent baseline. Its prevalence in practice is unknown.
+Disagreement offers an observable trigger. In MT research, \citet{griesbeck-geierhos-2026-aggree} use disagreements to select difficult segments for metric diagnosis. We study a related choice at the system level. The team recomputes each approval with an automatic metric and the original human ratings. If the assisted procedure withholds approval, the team reopens the case. This baseline requires no training labels for error prediction, no calibration across languages and no new ratings to generate the list. Its prevalence in practice is unknown.
 
-There is a hidden allocation decision in this rule. If the English--Spanish list contains two disputed approvals and the Japanese--Chinese list has none, both reviewers go to English--Spanish. Even a perfect ranking within each language will miss any Japanese--Chinese error. Conversely, allowing reviewers to move could make matters worse if exceptionally large metric gaps send them to the wrong comparisons.
+There is a hidden allocation decision in this rule. If two approvals are disputed in English--Spanish and none in Japanese--Chinese, both review slots go to English--Spanish. A better ranking within Japanese--Chinese cannot help. Sharing slots would let the team inspect either direction. But if neither direction has a dispute, even a team that knows which approvals are wrong has no review to move.
 
-Previous work asks whether metrics select the better system \citep{kocmi-etal-2021-ship,mathur-etal-2020-tangled} or save human judgments \citep{chaganty2018price,gao-etal-2026-metrics}. We ask what happens after a human evaluation has already issued approvals. The objective is to find wrong approvals for a given number of second looks.
+Previous work asks whether metrics select the better system \citep{kocmi-etal-2021-ship,mathur-etal-2020-tangled} or save human judgments \citep{chaganty2018price,gao-etal-2026-metrics}. We ask how many wrong approvals a team can reach once it has already issued decisions. We count an error as retrieved when the team selects it for review. Whether more ratings change the decision is a separate outcome.
 
-We separate the errors that a better ranking could reach from those that require moving or adding reviews. We then ask whether the choice of systems changes the answer. Across two shortlists, more than four in five errors missed by disagreement review lie beyond any local ranking on WMT22--25. Yet on the same WMT24 panels, the same MetricX priority rule benefits from sharing reviews on one shortlist and loses recall on the other. We trace where the reviews go and measure which approvals are deferred after more human ratings.
+We first measure how many errors perfect selection could reach. On WMT22--25, even after sharing reviews across directions, 63.2\% of the errors missed on the human shortlist exceed the available capacity. We then compare feasible rankings. On WMT24, pooling reviews under the same MetricX rule helps one system shortlist and hurts another. We track identical wrong approvals across the two shortlists to examine how competitors affect selection. Finally, we count how often additional ratings put wrong and correct approvals on hold.
 \section{From a human sample to an approval}
 \paragraph{Decision.}
 For each pair of systems, a pilot of 50 items selects the system with the higher mean human utility, breaking ties fairly. We keep this candidate $c$ fixed. The other system is $j$. On the finite set of $N$ items let
@@ -34,7 +34,7 @@ For each pair of systems, a pilot of 50 items selects the system with the higher
  D_i=u_j(i)-u_c(i),\qquad
  \Delta=N^{-1}\sum_i D_i .
 \end{equation}
-The candidate is acceptable if $\Delta\leq\eps$. Either candidate may qualify. An approval asserts that $c$ is within the tolerance of the better system on this test set. A deferral leaves this assertion open. We know the full scores for evaluation and hide them from the initial audit and review policies.
+The candidate is acceptable if $\Delta\leq\eps$. Either system may qualify. An approval asserts that $c$ is within tolerance $\eps$ of the better system on this test set. A deferral leaves the question open. We use the complete human scores to evaluate decisions. The audit and review policies see only sampled human ratings.
 
 \paragraph{Shared ratings.}
 All systems in a list use the same pilot items. After the pilot, identical translations on an item have known difference zero. For each pair, let $P$ be the pilot and $U$ the set of remaining items on which the outputs differ. Use the first $n=\min(50,R)$ items of $U$ under a common random ordering of the remaining sources, where $R=|U|$. This gives a uniform sample $S$ without replacement for each pair and dependent samples across pairs. Both the human and assisted rules use exactly these ratings.
@@ -58,12 +58,12 @@ We use $z=1.28155$ for a nominal one-sided error of .10. A census uses the exact
 
 These working rules let us study a fallible approval process. The normal approximation can understate error, especially when many human differences are zero. It ignores estimation of the slope. Section~\ref{sec:validity} checks the approximation directly. None of our retrieval results requires that either rule attain nominal coverage.
 
-\section{Where can review help?}
+\section{Limits on error retrieval}
 \label{sec:capacity}
 \paragraph{The queue.}
 A review list $q$ contains all human approvals for one direction, domain, draw and tolerance. Let $E_q$ be the number of wrong approvals, those with $\Delta>\eps$. The team observes the approved cases, but not $E_q$ or their true labels. An approval is \emph{disputed} when $L_M>\eps$. The policy under study reopens all such cases. Write $K_q$ for their number. This definition is directional. A case first deferred by the human rule cannot be a wrong human approval.
 
-\paragraph{Which errors are reachable?}
+\paragraph{Bounds at a fixed budget.}
 Let $A_q$ be the approval count. Given $K_q\le A_q$ slots, the number $H_q$ of errors retrieved satisfies
 \begin{equation}
  (K_q+E_q-A_q)_+\le H_q\le\min(K_q,E_q).
@@ -81,9 +81,9 @@ The local assignment remains feasible, so $C_P\ge C_L$. For the original policy,
        +\underbrace{E-C_P}_{\text{capacity}} .
  \label{eq:capacity}
 \end{align}
-The first term is the maximum improvement from reranking locally. The second counts additional errors a perfect ranker could find by moving slots. The third requires more slots in the affected groups or changes to the grouping itself. These are nested ceilings computed with full labels. They do not identify the causal effects of deploying new policies.
+The first term counts the most errors a perfect local ranking could recover. The second measures the additional room for recovery if slots can move across directions. The third is the shortfall even with perfect pooling. Recovering more would require extra slots in those groups or a change in group boundaries. These bounds use full labels. They do not predict the gain from deploying a policy or uniquely identify which errors must be missed.
 
-\paragraph{Does the allocation target risk?}
+\paragraph{Allocation and risk.}
 Even a restrictive assignment can concentrate reviews where they help. For a group of lists set $p_q=E_q/A_q$, $f_q=K_q/A_q$, omitting empty lists. Weight each list by $w_q=A_q/\sum_j A_j$. Compare uniform random review within each list with uniform review of the pooled approvals at the same total budget. The expected difference in errors retrieved, local minus pooled, is
 \begin{align}
  &\sum_q K_qp_q-\frac{(\sum_q K_q)(\sum_j E_j)}{\sum_q A_q}\nonumber\\
@@ -94,7 +94,7 @@ The identity follows by expanding the weighted covariance. A positive difference
 \paragraph{What the metric contributes.}
 A raw metric objection is different from a dispute between the two limits. Define $B=N^{-1}\sum_i X_i$. If $B>0$, the metric ranks the rival higher. The correction in Eq.~\ref{eq:cv} deliberately removes the level of $X$. Adding a constant $a$ to all distinct-output differences for one pair leaves the fitted slope, the correction and the residual variance unchanged. It shifts $B$ by $aM/N$, where $M$ counts the distinct-output items, including the pilot. Identical-output differences stay zero. Thus the two audit limits alone cannot recover even the direction of a raw metric objection. This calculation concerns an offset in paired differences. A common shift applied to both systems' scores would cancel.
 
-This distinction suggests a falsifiable comparison. If the metric level carries information about the pilot's mistake, retaining just its sign could help identify bad approvals that a centered correction leaves untouched. If the metric systematically misorders systems, that same sign can misdirect reviews.
+The sign of $B$ may flag a mistaken pilot choice even when the centered correction leaves an approval intact. If the metric misorders systems, the same signal may misdirect reviews. We test both the sign and the magnitude of this gap.
 
 \section{Experiments}
 \paragraph{Data.}
@@ -115,24 +115,24 @@ Our reference second opinion uses the available COMET variant \citep{rei-etal-20
 We also score with chrF and, where available, MetricX \citep{juraska2023metricx23,juraska-etal-2024-metricx,juraska-etal-2025-metricx}. The main slot count comes from COMET disputes, including for other rankers.
 
 \paragraph{Allocation.}
-We start with $K_q$ reviews in each direction. In the transfer experiment we combine lists only within a year, domain, draw and tolerance, allowing two or three directions to share the exact sum of their slots. Each pair appears once in its list. Pooling requires review capacity that can move across languages. We also reserve one review for an entire group independently of disputes. We either draw a nonempty direction uniformly and take its top approval, or take the top approval across all directions. Both receive exactly one slot. A third experiment reserves one slot for \emph{each} nonempty direction (Appendix~\ref{app:direction}).
+Our main comparison keeps the $K_q$ reviews in each direction or pools their sum across two or three directions. A group comprises one year, domain, draw and tolerance. Pooling assumes reviewers can work across languages. Each pair appears once per list. To separate the review budget from disagreement, we also assign one slot per group. We compare choosing a nonempty direction uniformly and taking its top approval with selecting the top approval directly across directions. Appendix~\ref{app:direction} separately assigns one slot to \emph{each} nonempty direction.
 
 \paragraph{Outcomes and uncertainty.}
 Error recall is $\sum H_q/\sum E_q$ and precision is $\sum H_q/\sum K_q$ for the dispute budget. They weight errors and reviews respectively. We use 6,000 draws per panel in 24 independent batches. Tolerances share draws. All intervals are paired 95\% Monte Carlo intervals for fixed benchmarks, calculated on batch totals using a linearization of each ratio (Appendix~\ref{app:sim}). We make no independence assumption about pairs within a list. The study is exploratory. The shared-list design, order-first rule and transfer comparison followed initial analyses with independent pair samples. Year splits, shortlist contrasts, normalization and cost comparisons are post hoc. The earlier years are retrospective checks.
 
 \begin{figure*}[t]
 \centering\includegraphics[width=.96\textwidth]{queues.pdf}
-\caption{MQM shortlists. Rows denote WMT years. (a) Of all wrong approvals, dark green marks those retrieved by disputes, light green those still reachable by reranking, and gray those beyond the local ceiling. (b) At the same total number of reviews, circles show dispute review, squares show local order-first review and triangles allow order-first review to share slots across directions.}
+\caption{MQM shortlists by WMT year. (a) Among errors missed by disagreement review, dark green shows the share recoverable by perfect local ranking, light green the additional share recoverable by pooling, and gray the share beyond the pooled budget. (b) Recall among \emph{all} wrong approvals at the same workload for disputes (circles), local COMET order first (squares) and pooled COMET order first (triangles).}
 \label{fig:queues}
 \end{figure*}
 
 \section{Results}
-\subsection{Where are the missed errors?}
-Across 132,000 WMT22--25 lists on the MQM shortlist, the human rule issues 1,344,499 approvals. Only 4,758 are wrong (0.354\%). Reviewing all 26,677 disputes uses 1.98\% of approvals as its workload. It retrieves 712 errors, giving 14.96\% recall and 2.67\% precision. The error rate among disputes is over seven times that among all approvals. Most errors still never reach a reviewer.
+\subsection{Most misses exceed the pooled budget}
+The human rule issues 1,344,499 approvals across 132,000 WMT22--25 lists on the MQM shortlist. Of these, 4,758 are wrong (0.354\%). Reviewing all 26,677 disputes covers 1.98\% of approvals and retrieves 712 errors (14.96\% recall, 2.67\% precision). The error rate among disputes is over seven times the overall rate.
 
-The local ceiling explains why (Figure~\ref{fig:queues}a). Of the 4,758 errors, 3,270 occur in lists with no disputes. Another 145 cannot fit in lists that have some slots but more errors than slots. This leaves at most 1,343 retrievable errors (28.23\%). Of the 4,046 errors missed by the dispute policy, 3,415 (84.4\%) are beyond any reranking at these local budgets. The remaining 631 could be retrieved with perfect local ordering.
+What could the team recover from the 4,046 misses? Equation~\ref{eq:capacity} separates three possibilities (Figure~\ref{fig:queues}a). Perfect local ranking raises retrieval to 1,343, recovering 631 misses (15.6\%). Perfect pooling raises the ceiling to 2,200, adding 857 (21.2\%). The remaining 2,558 misses (63.2\%) exceed the pooled budget.
 
-Of those 3,415 errors, 857 become reachable with perfect selection across directions. The remaining 2,558 (63.2\% of misses) exceed even the pooled ceiling. Of these, 2,314 occur in groups with no disputes in \emph{any} direction. The other 244 exceed the available slots in groups with some disputes. Pooling cannot borrow from a different year, draw or tolerance.
+The main constraint is often the absence of any review. Locally, 3,270 errors occur in lists without disputes and 145 more exceed positive budgets. Together these account for 84.4\% of misses. Even after pooling, 2,314 errors occur in groups with no disputes in \emph{any} direction. Only 244 exceed a positive pooled budget. The rule permits no transfers across groups.
 
 \begin{table}[t]
 \centering\small
@@ -163,51 +163,51 @@ Pooled MetricX gap &29.0&---&---\\
 Pooled ceiling &46.2&46.7&60.9\\
 \bottomrule
 \end{tabular}
-\caption{Error recall (\%) on MQM shortlists at fixed numbers of reviews. The top block of rates preserves every list's capacity. The bottom block permits transfers within a year and domain. Dashes indicate untested variants.}
+\caption{Error recall (\%) on MQM shortlists. Local policies preserve each list's dispute count. Pooled policies can move slots across directions within a year, domain, draw and tolerance. Dashes indicate untested variants.}
 \label{tab:retrieval}
 \end{table}
 
-\subsection{Can the same slots retrieve more errors?}
+\subsection{Ranking and reallocating the same slots}
 \paragraph{Changing only the order.}
 At the same local capacities the human margin retrieves 643 errors. The assisted limit retrieves 712, a gain of 1.45 percentage points (pp) over the human margin (0.66--2.24). Using the raw COMET gap retrieves 906. Using only the direction of its objection, followed by the human margin, retrieves 962. This increases recall over the human margin by 6.70 pp (5.91--7.50). The raw MetricX gap retrieves 1,079, the largest count among the local rules in Table~\ref{tab:retrieval}.
 
 \paragraph{Moving the slots.}
-With transfers, the ceiling rises from 1,343 to 2,200 errors on WMT22--25. Order first gains another 100 errors over its local version, or 2.10 pp (1.18--3.02). At the original 26,677 reviews the two changes together raise retrieval from 712 to 1,062, an increase of 7.36 pp (6.62--8.09) in recall. Precision rises from 2.67\% to 3.98\%. Most reviewed approvals are still correct. Pooling the human margin alone reduces retrieval from 643 to 561.
+Pooling COMET order first retrieves another 100 errors over its local version, or 2.10 pp (1.18--3.02). At 26,677 reviews the two changes together raise retrieval from 712 to 1,062, a gain of 7.36 pp (6.62--8.09) over disputes (Figure~\ref{fig:queues}b). Precision rises from 2.67\% to 3.98\%. Pooling the human margin alone reduces retrieval from 643 to 561.
 
-\paragraph{Why pooling can hurt.}
+\paragraph{The risk of losing useful targeting.}
 Uniform random review within lists retrieves 4.98\% of errors in expectation. Pooling reduces this to 2.95\% (change $-2.04$ pp, $-2.36$ to $-1.71$). Thus the original allocation already directs more effort toward higher-risk lists on average within transfer groups. Pooling gives a ranking more opportunities while removing this advantage.
 
 Pooling with the assisted limit as priority changes nothing. At a common tolerance, all disputes rank above all other approvals, even across directions. The top $\sum_q K_q$ cases are precisely the original disputes. Benefiting from transferable slots therefore requires changing how we prioritize reviews.
 
-Pooling raw gaps retrieves 1,044 errors with COMET and 1,379 with MetricX. MetricX finds 36 more than the local oracle because it can move reviews between directions. The comparison assumes that gap sizes are meaningful across directions.
+Pooling raw gaps retrieves 1,044 errors with COMET and 1,379 with MetricX. MetricX exceeds the local ceiling by 36 because it can move slots. Both rules compare gap sizes across directions.
 
 WMT20 also benefits from transfers with order first (112 to 142). On WMT21, moving slots raises retrieval from 401 to 435 but the 1.04 pp difference has an interval spanning zero ($-0.39$ to 2.48). Excluding the differently scaled English--Russian panels changes the counts to 279 and 270. The algebra guarantees a higher or equal ceiling. It provides no guarantee that a practical ranking will exploit it.
 
-\paragraph{Does the constraint survive a different shortlist?}
-With chrF selecting the systems, disputes retrieve 922 of 5,382 errors at 25,713 reviews. A perfect local ranking could find 1,517. Thus 3,865 of 4,460 missed errors (86.7\%) remain out of reach locally, close to 84.4\% on the MQM shortlist. The pooled ceiling rises to 2,505. COMET order first retrieves 1,044 locally and 1,231 with transfers.
+\paragraph{Capacity on the chrF shortlist.}
+With chrF selecting the systems, disputes retrieve 922 of 5,382 errors at 25,713 reviews. Perfect local ranking could find 1,517. Thus 3,865 of 4,460 misses (86.7\%) exceed local capacity. Even the pooled ceiling of 2,505 leaves 2,877 misses (64.5\%). COMET order first retrieves 1,044 locally and 1,231 with transfers.
 \begin{figure*}[t]
 \centering\includegraphics[width=.96\textwidth]{metricx.pdf}
 \caption{Change in error recall using MetricX gaps, by system shortlist. (a) Pooled minus local at each shortlist's original dispute counts. (b) Direct selection minus choosing a direction uniformly first, with common source draws and one slot per group. Bars are paired 95\% Monte Carlo intervals within each shortlist. The axes have different scales. WMT24 is shaded.}
 \label{fig:metricx}
 \end{figure*}
 
-\subsection{When the shortlist reverses the result}
+\subsection{MetricX pooling gains vary by shortlist}
 \paragraph{Same metric, different comparisons.}
 Pooling reviews ranked by MetricX gaps helps both shortlists in WMT22--23. Recall increases by 11.99 percentage points on the MQM shortlist and 9.76 on the chrF shortlist. In WMT24--25 the two diverge. On MQM, retrieval falls from 205 to 136 of 1,680 errors ($-4.11$ pp, $-5.61$ to $-2.61$). On chrF it rises from 476 to 598 of 2,821 ($+4.32$ pp, 3.14--5.51).
 
-WMT24 accounts for the split (Figure~\ref{fig:metricx}a). Pooling loses 66 errors on MQM ($-7.42$ pp, $-10.02$ to $-4.81$) and gains 129 on chrF ($+6.77$ pp, 5.09--8.45). In WMT25 both intervals include zero. These runs use separate random draws and dispute counts for the two shortlists. We remove both differences in a one-slot comparison below.
-\paragraph{Where do reviews go?}
+WMT24 accounts for the split (Figure~\ref{fig:metricx}a). Pooling loses 66 errors on MQM ($-7.42$ pp, $-10.02$ to $-4.81$) and gains 129 on chrF ($+6.77$ pp, 5.09--8.45). In WMT25 both intervals include zero. Each shortlist here has its own random draws and dispute counts.
+\paragraph{Concentration in English--Spanish.}
 On the WMT24 MQM shortlist, English--Spanish receives 6,617 of 7,719 reviews after pooling, up from 1,774. Those 6,617 reviews find one wrong approval. Japanese--Chinese drops from 2,920 slots to 882 and from 128 errors found to 62. English--German has no errors.
 
 The tolerance gives a diagnostic. If $|\Delta|\le\eps$, either pilot winner is acceptable. In such cases even a strong metric objection cannot identify a wrong approval. Both candidates qualify in 6,403 of the 6,617 English--Spanish reviews (96.8\%). Two system pairs alone account for 3,534 reviews, all with either candidate acceptable. Neither pair appears on the chrF shortlist. Each WMT24 direction retains only six of its fifteen pairs across shortlists. Counts include repeated draws. We use full human gaps here only for diagnosis.
 
-\paragraph{When does this concentration matter?}
-Having fewer reviews on which an error is possible need not reduce recall. Let $T$ count reviews with $|\Delta|>\eps$ and let $p$ be the fraction of these for which the approved candidate is inferior. Then $H=Tp$, since either candidate qualifies in the remaining reviews. For $T>0$, the product separates how often a review can matter from how often the policy targets the wrong side of such a comparison.
+\paragraph{Reviews that can uncover an error.}
+Let $T$ count reviews with $|\Delta|>\eps$ and $p$ the fraction of these in which the team approved the inferior system. Then $H=Tp$ for $T>0$. Reaching fewer pairs where an error is possible can still improve recall if the ranking more often targets the wrong side of those comparisons.
 
-On the MQM shortlist, pooling MetricX gaps reduces $T$ in both periods. In WMT22--23 it falls from 3,391 to 1,827, but $p$ rises from 25.77\% to 68.04\%, more than offsetting this decline. In WMT24--25, $T$ falls from 1,055 to 733 and $p$ also falls, from 19.43\% to 18.55\%. This explains the sign of the change on these panels without assuming that large automatic gaps reliably indicate a human deficit.
+On MQM in WMT22--23, pooling MetricX gaps reduces $T$ from 3,391 to 1,827, but $p$ rises from 25.77\% to 68.04\%, more than offsetting the decline. In WMT24--25, $T$ falls from 1,055 to 733 and $p$ also falls, from 19.43\% to 18.55\%.
 
-\paragraph{Does normalization help?}
-Gap scales may differ across directions \citep{kocmi-etal-2024-navigating}. On the WMT24--25 MQM shortlist, z-scores and mid-percentiles give pooled recall of 7.92\% and 8.11\%. Neither restores the local 12.20\%. Appendix~\ref{app:scales} gives the transformations and historical risk scores.
+\paragraph{Sensitivity to metric normalization.}
+Gap scales may differ across directions \citep{kocmi-etal-2024-navigating}. On WMT24--25 (MQM), pooled z-scores and mid-percentiles reach 7.92\% and 8.11\% recall, below the local 12.20\% (Appendix~\ref{app:scales}).
 \begin{table}[t]
 \centering\small
 \setlength{\tabcolsep}{3pt}
@@ -230,28 +230,31 @@ MetricX order first &21.31&33.02&34.24&30.77\\
 \label{tab:one}
 \end{table}
 
-\subsection{One slot independent of disagreement}
-If disputes determine the budget, errors in groups without disputes are unreachable by construction. We therefore set aside one slot even in these groups. Each of the 48,000 groups has an approval. We compute the exact expectation over direction choices and boundary ties for each draw (Table~\ref{tab:one}). This workload exceeds the 26,677 dispute reviews. We compare policies only within a budget.
+\subsection{Separating the draw and budget choices}
+\paragraph{Common draws, dispute budgets.} To check whether different samples explain the WMT24 split, we replay the MQM source draws on chrF and share pilot tie breaks for common pairs. Each shortlist still generates its own disputes. Pooling MetricX gaps changes recall by $-7.42$ pp on MQM (7,719 slots) and $+6.56$ pp on chrF (8,037 slots). The split persists.
 
-On the MQM shortlist, direct COMET order first finds 1,559 errors versus an expected 985.5 when choosing the direction first, a gain of 12.05 pp (10.64--13.47). Direct MetricX gap finds 2,183 versus 1,125.5, a gain of 22.23 pp (21.10--23.35).
+\paragraph{One review per group.} We next guarantee a review even in groups without disputes. This changes the comparator. With only one slot, we either choose a nonempty direction uniformly before ranking or rank all approvals directly. Every WMT22--25 group has an approval. On MQM, these 48,000 reviews exceed the original 26,677. We compare policies only within a budget (Table~\ref{tab:one}).
 
-\paragraph{Matching draws and review counts.}
-We replay each source permutation on both shortlists, sharing pilot tie breaks for common pairs. Each shortlist receives 12,000 slots per year. Combining both tolerances on WMT24, direct MetricX selection reduces recall from 18.46\% to 10.56\% on MQM ($-7.90$ pp, $-10.17$ to $-5.64$) and increases it from 22.16\% to 38.86\% on chrF ($+16.70$ pp, 14.42--18.98). Direct selection helps both shortlists in the other three years (Figure~\ref{fig:metricx}b). Matching draws and budgets leaves the system pairs and error populations different. We interpret this contrast as sensitivity to the comparison set (Appendix~\ref{app:shortlist}).
-\subsection{What happens after review?}
+On MQM, direct COMET order first finds 1,559 errors versus an expected 985.5 under direction-first selection, a gain of 12.05 pp (10.64--13.47). Direct MetricX gap finds 2,183 versus 1,125.5, a gain of 22.23 pp (21.10--23.35).
+
+On WMT24, each shortlist receives 12,000 reviews on common draws. Combining tolerances, direct MetricX selection reduces recall on MQM ($-7.90$ pp, $-10.17$ to $-5.64$) and increases it on chrF ($+16.70$ pp, 14.42--18.98). The split is clearest at the stricter tolerance (Appendix~\ref{app:shortlist}). Direct selection helps both lists in the other three years (Figure~\ref{fig:metricx}b).
+
+\paragraph{The same errors facing different competitors.} On WMT24, 641 wrong approvals occur on both lists at the stricter tolerance and none at the looser one. The full lists contain 890 errors on MQM and 2,028 on chrF. We rank each full list before counting these shared errors. Direct selection finds 20 on MQM and 127 on chrF. Yet direction-first selection also changes, from 106 to 129 in expectation. Among shared errors, direct selection thus loses 86 on MQM and two on chrF. The overall chrF gain comes from errors unique to that list. Competition changes access to review, but the aggregate reversal does not recur among shared errors (Appendix~\ref{app:shortlist}).
+\subsection{Decisions after additional ratings}
 \label{sec:follow}
-Retrieving an error does not mean that another batch will expose it. For each selected approval we reveal up to 50 further distinct-output items from the original random ordering. We retain the pilot winner, recompute the human-only limit on the enlarged sample and record deferrals. If the sample exhausts the population, we decide from the exact gap. This is a descriptive second look. Procedures receive equal numbers of slots and the same per-slot cap. Actual rating counts vary.
+For each selected approval we reveal up to 50 more distinct-output items from the original ordering. We retain the pilot winner, recompute the human-only limit on the enlarged sample and record deferrals. At a census we use the exact gap. Policies receive equal numbers of slots and the same per-slot cap. Actual rating counts vary.
 
 \paragraph{At the dispute budget.}
-After 26,677 reviews on the MQM shortlist, the dispute policy moves 551 wrong and 4,901 correct approvals to deferral. Local COMET order first moves 731 and 4,920. With transfers it moves 803 and 4,730. Compared with disputes, this is 252 more wrong approvals withheld (222 to 282) and 171 fewer correct approvals delayed (5 to 337). The respective mean costs are 49.76, 48.76 and 48.73 extra item pairs per review. Pooled MetricX gap moves 932 wrong and 3,314 correct approvals at 49.52 pairs per review. Even this rule leaves 447 of the 1,379 retrieved errors approved.
+On WMT22--25, disagreement review defers 551 wrong and 4,901 correct approvals. Local COMET order first defers 731 and 4,920. Pooling it defers 803 and 4,730, withholding 252 more wrong approvals (222 to 282) and delaying 171 fewer correct ones (5 to 337) than disputes. The three policies average 49.76, 48.76 and 48.73 extra item pairs per review. Pooled MetricX gap defers 932 wrong and 3,314 correct approvals at 49.52 pairs per review. It leaves 447 of the 1,379 retrieved errors approved.
 
 On WMT21, pooled COMET order first moves only 17 more wrong approvals to deferral than dispute review ($-23$ to 57) while delaying 363 more correct approvals (218 to 508). This tradeoff would be easy to miss in a comparison of recall alone.
 
-\paragraph{What is a delay worth?}
-Let $W$ and $D$ count wrong and correct approvals newly deferred, and $R$ count reviews. For nonnegative unit costs, consider the loss
+\paragraph{Missed errors and delayed approvals.}
+Let $W$ and $D$ count newly deferred wrong and correct approvals and $V$ count reviews. For nonnegative unit costs, consider
 \begin{equation}
- \mathcal L=c_E(E-W)+c_DD+c_RR.
+ \mathcal L=c_E(E-W)+c_DD+c_RV.
 \end{equation}
-At the dispute budget on the WMT24--25 MQM shortlist, pooled COMET order first defers 182 wrong and 1,680 correct approvals. Pooled MetricX gap defers 106 and 561. With equal cost per review and $c_D>0$, COMET has lower loss among these two policies when $c_E/c_D>1{,}119/76\approx14.72$. Across all four years MetricX defers more wrong and fewer correct approvals. This is a sensitivity calculation. We have no measured costs, and neither policy is necessarily preferable to doing no reviews. Appendix~\ref{app:scales} considers per-item cost.
+At 9,689 pooled reviews on WMT24--25 (MQM), the observed $(W,D)$ are $(106,561)$ for MetricX gap, $(182,1{,}680)$ for COMET order first and $(183,1{,}618)$ for MetricX order first. With equal cost per review, no per-item charge and $c_D>0$, COMET order first has lower loss than MetricX gap when $c_E/c_D>1{,}119/76\approx14.72$. But MetricX order first defers one more wrong approval and delays 62 fewer correct ones than COMET order first. Among these three, the lowest observed loss switches from MetricX gap to MetricX order first at $1{,}057/77\approx13.73$. The one-error difference is uncertain (interval $-19.6$ to $21.6$). We have no measured costs or evidence that review pays for itself (Appendix~\ref{app:scales}).
 
 \section{Checks on the evaluation design}
 \label{sec:validity}
@@ -264,20 +267,20 @@ The observed fraction of wrong approvals depends on how often the pilot chooses 
 \paragraph{Decisions in MT evaluation.}
 \citet{kocmi-etal-2021-ship} examine whether metric-based system comparisons agree with human judgments. \citet{mathur-etal-2020-tangled} and \citet{deutsch2022reexamining} show why a meta-evaluation can depend on which systems are compared. Soft pairwise accuracy incorporates significance on both sides of a comparison \citep{thompson-etal-2024-improving}. We condition on the first procedure having approved a candidate. Even a metric that agrees often with humans may be poor at ranking the rare erroneous approvals that remain.
 
-\paragraph{Where to spend human judgments.}
+\paragraph{Allocating human judgments.}
 \citet{wei-etal-2022-searching} study the power of human MT evaluations. \citet{zouhar-etal-2025-select} choose datapoints for efficient evaluation. Active and stratified inference also allocate labels across items \citep{zrnic2024active,fisch2024stratified}. Our unit of selection is a completed comparison. We keep its initial items fixed and move a later review slot between comparisons. Selective classification similarly considers decisions under a coverage constraint \citep{franc2023}. Here the second look can leave an error standing or delay a correct approval.
 
 \paragraph{Metric-assisted inference.}
 Control variates and prediction-powered methods combine predictions and human ratings \citep{chaganty2018price,angelopoulos2023ppi,angelopoulos2023ppipp,boyeau2024autoeval}. \citet{gao-etal-2026-metrics} measure annotation savings with paired score differences. The centering that makes a fixed correction unbiased also removes a potential signal for review. Appendix~\ref{app:agreement} shows how equal-variance corrections can generate different numbers of switches even before one asks which switches identify errors.
 
 \section{Conclusion}
-A local ranking cannot recover errors in a direction with no reviews. Across two WMT22--25 shortlists this constraint and other local slot shortages put over 84\% of missed errors beyond reranking. Yet sharing reviews can help or hurt even with the same metric, year, source draws and number of reviews. We recommend reporting ceilings alongside realized recall, checking a second system shortlist and counting both wrong and correct approvals delayed by review.
+Of 4,046 misses on the WMT22--25 MQM shortlist, perfect local ranking could recover 631 and pooling could add 857. Reaching more requires extra capacity in the affected groups or permission to move slots across groups. A larger ceiling alone says little about which policy to use. With one slot per group on WMT24, changing competitors altered access to review for the same errors, yet the gain on chrF came from errors unique to that list. We recommend reporting capacity limits, retrieval and subsequent deferrals separately.
 \section*{Limitations}
 This is a retrospective simulation. We propose the disagreement policy as a concrete baseline. We do not know how often MT teams use it or how frequently they encounter wrong approvals. The number and composition of the comparisons in a list matter. We use all pairs of six systems and the same source priority order across pairs. Actual teams may stop earlier, revisit the same comparison or use different human raters.
 
 Our target is the capped mean of archived scores, including their noise. Identical strings share one rating within a source item. This can ignore differences in document context. We do not estimate generalization to other raters, future language directions or severe individual errors. Shared systems and overlapping years mean that repeated audits cannot substitute for new tasks. Some metrics may have seen related data during development.
 
-The two shortlists overlap and cover only two selection rules. Changing the shortlist changes both the competitors for review and the denominator of recall. The cutoffs and sample sizes are analytical choices. The order-first procedure, one-slot comparison and diagnostics were developed after inspecting the benchmark. The year comparisons are descriptive and do not isolate changes in languages, systems, score versions or test-set length. The 2020 and 2021 results are not prospective validation.
+Our two shortlists overlap. Matching draws lets us measure competition for shared errors under one fixed budget. All such WMT24 errors occur at the stricter tolerance. This subset cannot identify how errors absent from one list would fare on it. The cutoffs and sample sizes are analytical choices. We developed the order-first rule, one-slot comparison and diagnostics after inspecting the benchmark. Year comparisons confound language, system, metric and test-set changes. WMT20 and WMT21 provide retrospective checks.
 
 Review slots measure capacity for a second look. The cost of a rating depends on item length, expertise and the extent to which ratings can be shared across pairs. Our cost counts item pairs within a review, without credit for possible reuse from other comparisons. We ignore the cost of obtaining automatic scores. Moving slots between languages requires comparable staffing and, for a human-margin tie breaker, comparable scales. Even if total recall rises, access to review can decline in some directions. The normal limits in this study do not provide a guarantee for a data-dependent second look or simultaneous claims across pairs.
 
@@ -339,7 +342,7 @@ The same denominator is used for both methods in a comparison. For unnormalized 
 \paragraph{Exploratory sequence.}
 Earlier analyses of average approval rates were known. For a first comparison we drew independent audits for each pair and ranked the resulting $15\times250$ cases together within each panel, batch and tolerance. We read a numerical table under six randomly permuted method labels before opening the key. The directions, workloads and ties were visible, so identities could partly be inferred. The supplement records the design note, initial reading, table and key. This limited masking supplies no independent validation. The raw metric gap led in all six direction-by-collection comparisons. It assigns the same score to repeated instances of a pair with a given orientation.
 
-We then ranked one instance per pair at a time on those same draws. For WMT22--25 with human approvals first, disputes find 749 of 4,907 errors and the human margin finds 687 at 26,648 reviews. In reverse, with 47,459 reviews, human objections find 683 of 4,841 errors (14.11\%) and the assisted margin finds 795 (16.42\%). The next changes were to share sources, simulate extra ratings, test sign-based priority and examine capacity allocation. The shared-source analyses use different random draws. After inspecting yearly contrasts we replayed the same shared draws to compare direction choice, rescaling and historical scores. The concentration and tolerance diagnostics followed the panel breakdown. The shortlist comparison followed inspection of the yearly MetricX results. We first replayed WMT24, then reported all four years.
+We then ranked one instance per pair at a time on those same draws. For WMT22--25 with human approvals first, disputes find 749 of 4,907 errors and the human margin finds 687 at 26,648 reviews. In reverse, with 47,459 reviews, human objections find 683 of 4,841 errors (14.11\%) and the assisted margin finds 795 (16.42\%). The next changes were to share sources, simulate extra ratings, test sign-based priority and examine capacity allocation. The shared-source analyses use different random draws. After inspecting yearly contrasts we replayed the same shared draws to compare direction choice, rescaling and historical scores. The concentration and tolerance diagnostics followed the panel breakdown. The shortlist comparison followed inspection of the yearly MetricX results. We first replayed WMT24, then reported all four years. We examined the tolerance split and shared errors after seeing the shortlist contrast. We added the three-policy cost comparison after inspecting the pairwise threshold.
 
 \section{Equal precision and different decisions}\label{app:agreement}
 We isolate a reason that disagreement counts alone can be misleading. In this section only, a switch is a change in the indicator of a \emph{correct approval}. A gain is the mean change in this indicator. These diagnostic quantities require the full labels.
@@ -415,8 +418,8 @@ The human bet gives 25.81 correct approvals per 100 audits. Expanding its range 
 \subsection{One review per nonempty direction}
 A team might reserve a review regardless of whether its evaluators disagree. To isolate the ordering decision in this setting, we select one approval in each nonempty list. This costs 131,533 reviews on WMT22--25, nearly five times the disagreement budget. We compare procedures within this new budget.
 
-\paragraph{When does the metric gap fail?}
-Ranking by the COMET gap retrieves 51.70\% of wrong approvals overall, versus 36.07\% for the human margin. The pooled result hides a reversal. On WMT22--23 the rates are 65.98\% and 35.22\%. On WMT24--25 they are 25.54\% and 37.62\%. Large raw gaps are risky to interpret as indications that one approval is more suspect than another. A metric can favor the right system on average yet exaggerate some differences or even order the systems incorrectly.
+\paragraph{COMET gap reversals across years.}
+Ranking by the COMET gap retrieves 51.70\% of wrong approvals overall, versus 36.07\% for the human margin. The aggregate hides a reversal. On WMT22--23 the rates are 65.98\% and 35.22\%. On WMT24--25 they are 25.54\% and 37.62\%. Large raw gaps are risky to interpret as indications that one approval is more suspect than another. A metric can favor the right system on average yet exaggerate some differences or even order the systems incorrectly.
 
 Order first retrieves 57.06\% across the primary collection and 51.37\% on WMT24--25. The latter improves on the human margin by 13.75 pp (11.26--16.24). The rule requires only the ranking of the two systems. Any strictly increasing transformation of their final system scores preserves this ordering. It cannot repair a wrong ordering. On WMT21 Chinese--English news it retrieves 204 of 1,031 errors, compared with 351 for the human margin. On TED in the same direction it retrieves 151 of 718 versus 209 (Figure~\ref{fig:panels}). This rules out a uniform recommendation across languages.
 
@@ -503,17 +506,18 @@ For each metric we fit a logistic regression for the event $\Delta>\eps$ among h
 On the MQM shortlist with MetricX gaps, local and pooled recall are 27.33\% and 41.06\% in WMT22, 29.85\% and 39.46\% in WMT23, 14.49\% and 7.08\% in WMT24, and 9.62\% and 9.24\% in WMT25. Paired changes are $+13.72$, $+9.62$, $-7.42$ and $-0.38$ pp, with respective 95\% Monte Carlo half-widths 1.85, 2.71, 2.61 and 1.09 pp. The aggregate uses error counts as weights. We report the panel and pair totals separately in the supplement.
 
 \paragraph{Per-item sensitivity.}
-COMET order first and MetricX gap with transfers use 450,616 and 471,678 extra item pairs respectively on WMT24--25. If each pair additionally costs $c_I$, the loss difference (COMET minus MetricX) becomes
-\[
- -76c_E+1{,}119c_D-21{,}062c_I .
-\]
-Even equal numbers of reviews may favor different policies when extra items are costly. The threshold in the main text takes $c_I=0$ and compares only the stated pair. For example, pooled MetricX order first defers 183 wrong and 1,618 correct approvals on the same panels. On these two outcomes it improves on COMET order first by one fewer missed error and 62 fewer delays. Small count differences on the observed draws are weak evidence for choosing a policy in advance.
+At the WMT24--25 dispute budget, pooled policies use 450,616 extra item pairs for COMET order first, 471,678 for MetricX gap and 452,246 for MetricX order first. At cost $c_I$ per pair the order-first losses minus MetricX gap loss are, respectively,
+\begin{align*}
+ -76c_E+1{,}119c_D-21{,}062c_I,\\
+ -77c_E+1{,}057c_D-19{,}432c_I .
+\end{align*}
+MetricX order first incurs higher loss than COMET order first if $1{,}630c_I>c_E+62c_D$. It delays 62 fewer correct approvals (5.3 to 118.7). Across WMT22--25, MetricX gap defers more wrong and fewer correct approvals than either order-first policy.
 
 
 \section{Shortlist sensitivity}\label{app:shortlist}
 
 \paragraph{Original draws.}
-Both lists contain six systems, selected by either capped mean human utility or mean chrF. Within either shortlist the estimated benefit of pooling uses the same draws, approved cases and total budget in both arms. Table~\ref{tab:shortlist} gives the denominators. The two shortlists use separate random streams in this experiment. Across four years, the recall gain from pooling is 6.31 pp on MQM and 6.91 pp on chrF. Both averages conceal a difference in sign in WMT24.
+Each shortlist selects six systems. The original runs use separate draws across lists but identical draws and budgets within each local versus pooled comparison (Table~\ref{tab:shortlist}). Pooling gains 6.31 pp on MQM and 6.91 pp on chrF across WMT22--25.
 
 \begin{table}[ht]
 \centering\small
@@ -538,14 +542,35 @@ Years & List & Errors & Slots & Local & Pool\\
 \end{table}
 
 \paragraph{Common draws.}
-For each direction we reuse the primary source permutation on chrF. We key pilot tie coins by unordered system pair within each panel and draw. Pairs unique to chrF receive coins from a separate stream. We check that each shared pair has identical initial estimates, metric gaps, outcomes and follow-up data before ranking. The composition of its competitors can still change its priority.
+We replay the MQM permutations on chrF and key pilot tie coins by pair, panel and draw. New pairs use a separate stream. Before ranking, we verify exact agreement on estimates, gaps, outcomes and follow-up data for every shared pair.
 
-Under one review per group on WMT24, the MQM shortlist has 890 wrong approvals. Direction-first review finds an expected 164.33 and direct ranking finds 94. On chrF there are 2,028 errors, with 449.33 and 788 found, respectively. The chrF denominator differs from the 1,905 in Table~\ref{tab:shortlist} because the source draws and tie coins changed. Neither policy sees these denominators.
+The WMT24 chrF error count changes from 1,905 to 2,028. With one review per group, direction-first and direct selection retrieve 449.33 and 788 errors on chrF, versus 164.33 and 94 of 890 on MQM.
 
 \paragraph{Dispute counts on common draws.}
-For comparison we also recalculate the dispute counts on the shared draws. On the WMT24 chrF shortlist, pooling retrieves 589 errors versus 456 locally at 8,037 reviews ($+6.56$ pp, 4.60--8.52). English--Spanish still receives 5,609 reviews, but they find 194 errors. The primary MQM draws give the original 63 versus 129 at 7,719 reviews. Thus the same pooled rule can concentrate on the same direction and retrieve very different numbers of errors across shortlists. This descriptive comparison leaves the number of disputes free to vary across shortlists.
+On the same chrF draws, pooling 8,037 dispute slots retrieves 589 errors versus 456 locally ($+6.56$ pp, 4.60--8.52). English--Spanish receives 5,609 and yields 194 errors. The MQM draws and counts remain unchanged.
 
 \paragraph{Sensitivity to tolerance.}
-Under the one-slot rule, each WMT24 tolerance contributes 6,000 reviews per shortlist. At $\eps=.01$, direct selection changes recall relative to direction-first review by $-8.27$ pp on MQM and $+16.02$ pp on chrF. This stricter condition accounts for 863 of the 890 MQM errors, so it drives the combined contrast. At $\eps=.02$, the chrF gain is 19.96 pp. On MQM, direct selection finds 10 of just 27 errors versus 9 in expectation. The difference of $+3.70$ pp has a paired 95\% Monte Carlo interval from $-16.89$ to $+24.29$ pp, leaving its sign uncertain.
+Each WMT24 tolerance supplies 6,000 reviews per list under the one-slot rule. At $\eps=.01$, direct selection changes recall by $-8.27$ pp on MQM and $+16.02$ pp on chrF. This tolerance accounts for 863 of 890 MQM errors. At $\eps=.02$, chrF gains 19.96 pp. On MQM, direct selection finds 10 of 27 errors versus an expected 9 ($+3.70$ pp, $-16.89$ to $+24.29$), leaving the sign uncertain.
+
+\paragraph{Competition for a single slot.} We match errors by panel, draw, tolerance and pair. Repeated draws can contribute many errors for one pair. To retain all competitors we identify shared errors only after ranking each full list (Table~\ref{tab:shared}).
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrr}
+\toprule
+List & Subset & $E$ & Dir. & Direct & Gain (pp)\\
+\midrule
+MQM & Shared & 641 & 106 & 20 & $-13.42$\\
+chrF & Shared & 641 & 129 & 127 & $-0.31$\\
+MQM & Exclusive & 249 & 58.33 & 74 & $+6.29$\\
+chrF & Exclusive & 1,387 & 320.33 & 661 & $+24.56$\\
+\bottomrule
+\end{tabular}
+\caption{WMT24, one slot per group. Gain is $100(\text{Direct}-\text{Dir.})/E$ using unrounded retrieval counts. The shared rows evaluate identical errors.}
+\label{tab:shared}
+\end{table}
+
+All 641 shared errors occur at $\eps=.01$. Direct inclusion rises from 3.12\% on MQM to 19.81\% on chrF ($+16.69$ pp, 13.16--20.22). Direction-first inclusion rises 3.59 pp. The change in gain (chrF minus MQM) is $+13.10$ pp (9.54--16.67), pairing batch differences over the same 641 errors (Appendix~\ref{app:sim}). On chrF the shared gain alone is $-0.31$ pp ($-3.72$ to $3.09$). This diagnostic applies only to the one-slot comparison.
 
 \end{document}

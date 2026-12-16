@@ -8,9 +8,9 @@ A translation team provisionally approves a system using a sample of human ratin
 
 We simulate that choice on **19 WMT panels**. We measure where reviews are available, which approvals they reach, and what happens after a reviewer sees additional ratings.
 
-![Reviewing disagreements retrieves 15% of wrong approvals on WMT22–25. Another 13% are reachable locally, while 72% lie beyond the local budget.](docs/review-allocation.png)
+![Of 4,046 missed errors on WMT22–25, 15.6% are recoverable locally, another 21.2% with pooling, and 63.2% exceed the pooled budget.](docs/review-allocation.png)
 
-*Left* · Errors found by disagreements, additional errors reachable by reranking, and errors beyond any local ranking. *Right* · Circles show disagreement review. Squares use COMET ordering and the human margin. Triangles let the same number of reviews move between directions within a year and domain.
+*Left* · Among misses, dark green denotes the share recoverable by perfect local ranking, light green the extra share recoverable by pooling, and gray the residual shortfall. *Right* · Recall among all wrong approvals for disagreement review (circles), local COMET order first (squares) and pooled COMET order first (triangles).
 
 ## What changes at the same workload?
 
@@ -24,7 +24,7 @@ On the six highest-rated systems per panel by mean human utility (MQM), the WMT2
 | COMET order first | Pooled | 1,062 | 22.32% | 803 | 4,730 |
 | MetricX gap | Pooled | 1,379 | 28.98% | 932 | 3,314 |
 
-**Why allocation matters.** Of 4,046 errors missed by disagreement review, 3,415 fall outside the reach of any ranking under the original local budgets. Even perfect local selection could find only 1,343 of the 4,758 errors. Pooling raises this ceiling to 2,200. Uniform random review loses recall when pooled, from 4.98% to 2.95%.
+**The limit of pooling.** Of the 4,046 misses, perfect local ranking could recover 631 and sharing slots across directions could add at most 857. The remaining **2,558 misses (63.2%)** exceed the pooled budget. Of these, 2,314 occur where no direction in the group has a dispute. The [ceilings](results/ceilings.csv) preserve each year, domain, draw and tolerance.
 
 These are retrospective counts on fixed panels. Their size reflects repeated sampling of the same systems. The ranking and transfer analyses are exploratory. WMT21 shows little evidence of a gain from pooling COMET order first. Review counts are matched, while actual annotation effort can vary.
 
@@ -34,20 +34,25 @@ The local constraint persists. Of the errors missed by disagreement review, even
 
 ![The sign of the change in recall for MetricX gap ranking differs across the two system shortlists in WMT24 under both review budgets.](docs/metricx.png)
 
-The WMT24 result changes sign under both comparisons. Every entry compares two policies within one shortlist, in percentage points of error recall. Brackets give 95% Monte Carlo intervals conditional on the panels.
+Each row compares MetricX gap policies within a WMT24 shortlist, in percentage points of error recall. The first two rows use dispute counts. The third gives each group one review and changes the baseline. Brackets give 95% Monte Carlo intervals conditional on the panels.
 
 | WMT24 comparison | MQM shortlist | chrF shortlist |
 |---|---:|---:|
-| Pool the original dispute slots versus keep them local | −7.42 [−10.02, −4.81] | +6.77 [5.09, 8.45] |
-| Rank all approvals directly versus choose a direction uniformly first | −7.90 [−10.17, −5.64] | +16.70 [14.42, 18.98] |
+| Original draws, pooled versus local dispute slots | −7.42 [−10.02, −4.81] | +6.77 [5.09, 8.45] |
+| Common draws, pooled versus local dispute slots | −7.42 [−10.02, −4.81] | +6.56 [4.60, 8.52] |
+| Common draws, one slot, direct versus direction first | −7.90 [−10.17, −5.64] | +16.70 [14.42, 18.98] |
 
 **Original runs.** At their own dispute budgets, both shortlists gain from pooling MetricX gaps in WMT22–23. On WMT24–25 the change is −4.11 points on MQM and +4.32 on chrF. In WMT24, two English–Spanish pairs absorb 3,534 of 7,719 pooled reviews on MQM. Both pairs are absent from the chrF shortlist.
 
-**Common draws.** Each shortlist receives 12,000 reviews per year regardless of disagreements. Source permutations and pilot tie coins for overlapping pairs are shared. In WMT24, direct selection finds 94 of 890 errors on MQM and 788 of 2,028 on chrF. The system pairs and the populations of errors differ, so these results do not identify a causal effect of the shortlisting rule.
+**Common draws.** The two lists share source permutations and pilot tie coins on overlapping pairs. Dispute counts remain free to vary (7,719 MQM, 8,037 chrF). With one review per group each list receives 12,000 slots. Direct selection finds 94 of 890 errors on MQM and 788 of 2,028 on chrF. The difference in signs is clearest at the [stricter tolerance](results/shortlist_wmt24_tolerance.csv).
+
+**The same wrong approvals.** After ranking each full shortlist, we count hits on the [641 shared WMT24 errors](results/shortlist_shared.csv), all at the stricter tolerance. Direct selection finds 20 with MQM competitors and 127 with chrF competitors. Choosing the direction uniformly first finds 106 and 129 in expectation. On chrF the aggregate gain comes from the [1,387 errors exclusive to that list](results/shortlist_wmt24_strata.csv). This diagnostic concerns the one-slot rule. It does not identify the cause of the original dispute-budget reversal.
 
 [Original shortlist comparison](results/shortlist.csv) · [Common draws](results/shortlist_common.csv) · [Panel counts](results/shortlist_panels.csv) · [Reproduction guide](docs/reproduction.md#shortlist-sensitivity)
 
-The [cost sensitivity analysis](results/costs.csv) compares the two pooled rules at the original dispute budget. On the WMT24–25 MQM shortlist, COMET order first defers 76 more wrong approvals and delays 1,119 more correct approvals than MetricX gap. The break-even ratio of 14.72 assumes equal cost per review. Actual costs were not observed.
+## Deferrals and costs
+
+At 9,689 pooled WMT24–25 reviews on MQM, MetricX gap defers 106 wrong and 561 correct approvals. COMET order first defers 182 and 1,680. MetricX order first defers 183 and 1,618. With equal cost per review and no per-item charge, the [break-even ratios](results/costs.csv) against MetricX gap are 14.72 for COMET order first and 13.73 for MetricX order first. Only the latter crossing changes which of the three has the lowest observed loss. The order-first rules differ by just one wrong approval deferred (paired Monte Carlo interval −19.6 to 21.6). Costs are hypothetical.
 
 ## Quick start
 

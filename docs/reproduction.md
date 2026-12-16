@@ -10,7 +10,7 @@ make check
 make figures
 ~~~
 
-The 35 tests cover estimators, exact and approximate calculations, tie handling, shift invariance, the masked comparison, allocation ceilings, review counts and deferrals. To rebuild the main summaries from the included batches, use **make verify**. The underlying commands are
+The 38 tests cover estimators, exact and approximate calculations, tie handling, shift invariance, the masked comparison, allocation ceilings, review counts and deferrals. To rebuild the main summaries from the included batches, use **make verify**. The underlying commands are
 
 ~~~sh
 python src/recheck.py --summarize
@@ -68,7 +68,7 @@ The post-hoc analysis in src/allocation.py reconstructs all eleven primary panel
 | allocation_panels.csv | For each direction, slots is the original budget, assigned is its share after pooling, and gain and loss are the positive and negative changes in inclusion weight on wrong approvals. |
 | allocation_pairs.csv | Pooled counts by unordered system pair for the raw COMET and MetricX gaps. Pair indices follow the zero-based combination order in followup.draws. Rebuilding this file requires a replay. |
 | historical_fit.csv | Logistic coefficients on the original scale of human limit minus tolerance and signed metric gap. Refit only in the full run. |
-| costs.csv | Pooled COMET order first minus pooled MetricX gap. Negative roots are outside the nonnegative cost range. A positive root is a pairwise comparison, conditional on equal costs per slot. |
+| costs.csv | Original columns compare pooled COMET order first with MetricX gap. Columns starting with mx_ substitute MetricX order first. Each ratio divides extra correct deferrals by extra wrong deferrals with no per-item charge. Negative roots fall outside the nonnegative cost range. Columns starting with order_ compare MetricX minus COMET order first in counts with paired Monte Carlo half-widths. |
 
 The original dispute budget supplies 26,677 slots across WMT22–25. The columns local and pooled count errors retrieved with this budget. Subtract local_both or pooled_both from slots to count reviews in which the two systems differ by more than the human tolerance. These are diagnostic quantities measured after selection. Fields removed, delayed and pairs describe the pooled second look.
 
@@ -86,11 +86,15 @@ The two shortlists select the top six systems by either mean MQM utility or mean
 | shortlist_batches.csv.gz | Common source permutations and shared pilot tie coins for overlapping pairs. One row per shortlist, panel, batch and tolerance. |
 | shortlist_common.csv | Replay totals. Figure 2b plots direct_diff and direct_half at one slot per year, draw and tolerance. The local and pool columns instead use dispute counts recomputed on these same draws. |
 | shortlist_wmt24_tolerance.csv | Appendix G, common draws with 6,000 reviews per shortlist at each tolerance. The change is direct minus direction-first recall in percentage points. The paired 95% Monte Carlo interval uses all 24 blocks, including blocks without errors. Combining tolerances weights each change by its error count. |
+| shortlist_shared.csv | One review per group. Each year compares chrF minus MQM on the same errors after ranking both full lists. Direct and direction columns count hits. The contrast subtracts the direction-first change from the direct change. All differences and paired half-widths are in percentage points. |
+| shortlist_wmt24_strata.csv | Appendix G, Table 7. Within each menu the shared and exclusive counts sum to its full WMT24 one-slot totals. Exclusive errors differ across menus. |
 | shortlist_panels.csv | Replay by panel. The shared_pairs column counts distinct pairs present in both shortlists. Count each panel once. |
 
 The primary MQM stream is identical in both analyses. Each chrF panel in the replay uses the MQM source permutations. Pilot ties for pairs found only on chrF draw from a separate stream. Pair estimates are checked for exact agreement on all shared pairs before selection. This changes the WMT24 chrF error count from 1,905 in the original run to 2,028 in the replay. Use each row's own denominator.
 
-All contrasts are paired within a shortlist. The pool contrast subtracts local recall from pooled recall at the dispute budget. The direct contrast subtracts the recall of choosing a nonempty direction uniformly first from the recall of ranking all approvals directly. Both use the MetricX gap. Fields ending in _diff and _half give changes and 95% Monte Carlo half-widths in percentage points. Ties and random direction choices are integrated exactly. Period totals overlap year-specific rows. Never sum across these periods.
+In shortlist.csv and shortlist_common.csv contrasts are paired within a shortlist. The pool contrast subtracts local recall from pooled recall at the dispute budget. The direct contrast subtracts the recall of choosing a nonempty direction uniformly first from the recall of ranking all approvals directly. Both use the MetricX gap. Fields ending in _diff and _half give changes and 95% Monte Carlo half-widths in percentage points. Ties and random direction choices are integrated exactly. Period totals overlap year-specific rows. Never sum across these periods.
+
+For shortlist_shared.csv, the unit is an error on the same panel, draw, tolerance and unordered pair. The pilot winner and eligibility match exactly. The signed gap determines ranks among all approvals in each menu. Only after ranking do we restrict the numerator and denominator to the shared errors. For the contrast, compute the difference of the two direct-minus-direction counts per batch, then use the common error total once. All 24 batches enter the paired interval. The paired estimand is specific to one slot per group. It excludes errors unique to either menu.
 
 ## Scope and study history
 

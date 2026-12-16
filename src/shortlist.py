@@ -45,7 +45,7 @@ def replay(year):
             for j, key in enumerate(keys[1]):
                 if key < 15:
                     np.testing.assert_array_equal(stack[0][-1][:,:,key], stack[1][-1][:,:,j])
-        for menu, parts in zip(MENUS, stack):
+        for m, (menu, parts) in enumerate(zip(MENUS, stack)):
             data = np.stack(parts, axis=2)
             for eps in (.01, .02):
                 ok = data[3] <= eps+1e-12
@@ -56,7 +56,11 @@ def replay(year):
                                   pool=pool*err, one_count=one, direction=first*err,
                                   direct=one*err)
                 for j, (panel, _, _, _, keys, _, _) in enumerate(panels):
-                    rows.append(dict(year=year, block=block, menu=menu, panel=panel, eps=eps,
+                    # Select from the complete menu before scoring the intersection.
+                    common = np.isin(keys[m], keys[1-m])
+                    shared = {'shared_'+key: quantities[key][:,j,common].sum()
+                              for key in ('errors','direction','direct')}
+                    rows.append(dict(year=year, block=block, menu=menu, panel=panel, eps=eps, **shared,
                                      shared_pairs=len(set(keys[0]) & set(keys[1])),
                                      **{key: val[:,j].sum() for key, val in quantities.items()}))
     return pd.DataFrame(rows)
@@ -115,6 +119,45 @@ def wmt24_tolerance(d):
     return pd.DataFrame(rows)
 
 
+def wmt24_strata(d):
+    """Partition the WMT24 one-slot totals after ranking, keeping all 24 blocks."""
+    fields = ['errors','direction','direct']
+    rows = []
+    for menu in MENUS:
+        part = d[(d.year == 24) & (d.menu == menu)].groupby('block').sum(numeric_only=True)
+        shared = part[['shared_'+k for k in fields]].set_axis(fields, axis=1)
+        for subset, counts in [('shared', shared), ('exclusive', part[fields]-shared)]:
+            change, half = contrast(counts.direct-counts.direction, counts.errors)
+            rows.append(dict(menu=menu, subset=subset, **counts.sum().to_dict(),
+                             direct_diff=change, lower_mc=change-half, upper_mc=change+half))
+    return pd.DataFrame(rows)
+
+
+def shared_inclusion(d):
+    """Compare inclusion of identical errors across full menus, one slot per group."""
+    fields = ['shared_errors', 'shared_direction', 'shared_direct']
+    key = ['year','panel','block','eps']
+    a, b = [d[d.menu == menu].set_index(key)[fields].sort_index() for menu in MENUS]
+    pd.testing.assert_series_equal(a.shared_errors, b.shared_errors)
+    rows = []
+    for year in sorted(d.year.unique()):
+        x, y = [part.loc[year].groupby('block').sum() for part in (a, b)]
+        errors = x.shared_errors
+        row = dict(year=year, errors=errors.sum())
+        for menu, part in zip(MENUS, (x, y)):
+            row[menu+'_direction'] = part.shared_direction.sum()
+            row[menu+'_direct'] = part.shared_direct.sum()
+        # Direct selection has the same capacity in both menus. The direction-first
+        # comparator can itself change when the set of competitors changes.
+        direct = y.shared_direct - x.shared_direct
+        baseline = y.shared_direction - x.shared_direction
+        for name, diff in [('direct', direct), ('direction', baseline),
+                           ('contrast', direct - baseline)]:
+            row[name+'_diff'], row[name+'_half'] = contrast(diff, errors)
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
 def summarize():
     d = pd.read_csv(BATCH)
     keys = ['year','block','eps']
@@ -132,6 +175,8 @@ def summarize():
     assert (by_panel.size()==48).all() and (by_panel.shared_pairs.nunique()==1).all()
     panels = by_panel[counts].sum().join(by_panel.shared_pairs.first()).reset_index()
     for name, result in [('shortlist',table(archived(),False)),
+                         ('shortlist_shared',shared_inclusion(d)),
+                         ('shortlist_wmt24_strata',wmt24_strata(d)),
                          ('shortlist_common',table(d,True)), ('shortlist_panels',panels),
                          ('shortlist_wmt24_tolerance',wmt24_tolerance(d))]:
         result.to_csv(ROOT/(name+'.csv'), index=False, float_format='%.12g')

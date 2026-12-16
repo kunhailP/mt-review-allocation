@@ -88,3 +88,16 @@ class AllocationTests(unittest.TestCase):
         self.assertEqual(c.extra_items,-21062)
         b = np.arange(1.,25.)
         self.assertEqual(contrast(b,2*b),(50.,0.))
+
+    def test_three_policy_loss(self):
+        c = pd.read_csv('results/costs.csv').set_index('period').loc['24-25']
+        self.assertAlmostEqual(c.mx_indifference_ratio,1057/77)
+        self.assertEqual((c.order_wrong_diff,c.order_correct_diff),(1,-62))
+        self.assertEqual(c.mx_extra_items-c.extra_items,1630)
+        self.assertAlmostEqual(c.order_wrong_half,20.59192,places=4)
+        self.assertAlmostEqual(c.order_correct_half,56.69520,places=4)
+        x = pd.read_csv('results/allocation.csv').query("period=='24-25'").set_index('method')
+        for rule, values in [('COMET_sign',(182,1680,450616)),('MetricX_gap',(106,561,471678)),
+                             ('MetricX_sign',(183,1618,452246))]:
+            self.assertEqual(tuple(x.loc[rule,['removed','delayed','pairs']]), values)
+            self.assertEqual(x.loc[rule,'slots'],9689)

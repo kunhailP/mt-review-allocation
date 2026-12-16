@@ -189,9 +189,20 @@ def summarize(df):
             rows.append(row)
         x = d.groupby('method').sum(numeric_only=True)
         diff = x.loc['COMET_sign']-x.loc['MetricX_gap']
+        mx = x.loc['MetricX_sign']-x.loc['MetricX_gap']
+        order = d[d.method.isin(['MetricX_sign','COMET_sign'])].groupby(
+            ['method','block'])[['removed','delayed']].sum()
+        paired = order.loc['MetricX_sign']-order.loc['COMET_sign']
+        assert len(paired) == 24
+        half = t.ppf(.975,23)*paired.std(ddof=1)*np.sqrt(24)
         costs.append(dict(period=period, extra_wrong_deferred=diff.removed,
                           extra_correct_deferred=diff.delayed, extra_items=diff.pairs,
-                          indifference_ratio=diff.delayed/diff.removed if diff.removed else np.nan))
+                          indifference_ratio=diff.delayed/diff.removed if diff.removed else np.nan,
+                          mx_extra_wrong_deferred=mx.removed, mx_extra_correct_deferred=mx.delayed,
+                          mx_extra_items=mx.pairs,
+                          mx_indifference_ratio=mx.delayed/mx.removed if mx.removed else np.nan,
+                          order_wrong_diff=paired.removed.sum(), order_wrong_half=half.removed,
+                          order_correct_diff=paired.delayed.sum(), order_correct_half=half.delayed))
     for file, data in [('allocation',rows),('ceilings',ceilings),('costs',costs)]:
         pd.DataFrame(data).to_csv(ROOT/(file+'.csv'),index=False,float_format='%.12g')
     panel = df.groupby(['panel','method']).sum(numeric_only=True).drop(columns=['year','eps','block'])

@@ -47,3 +47,9 @@ The MetricX year split was originally evaluated on the MQM shortlist. The archiv
 First reproduce the two original series using their own source streams and their own COMET dispute counts. For a paired sensitivity, reuse the MQM source permutations for the chrF shortlist in each direction and reuse the same pilot tie coin for any shared unordered pair. Compare local and pooled ranking within each shortlist. Separately assign exactly one slot per year, draw and tolerance in each shortlist, comparing a uniform nonempty direction first with direct ranking. Use the same slot counts for this second comparison regardless of disputes. Keep the two shortlist denominators separate. Neither analysis estimates a causal effect of choosing systems by a particular metric.
 
 The WMT24 tolerance split in Appendix G was examined after the combined results. It reuses the published one-slot batches. The stricter tolerance accounts for 863 of the 890 MQM errors, which motivates reporting the two denominators separately.
+
+## Shared errors and the third policy
+
+After examining the tolerance split we checked whether the same erroneous decisions reach review in the presence of different competitors. We reran both shortlists on the common draws for WMT22–25, retaining shared error counts after full-menu ranking. The one-slot rule fixes capacity. The direction-first comparator may also change when competitors change. Report both outcomes and their paired difference on common errors. The WMT24 partition into shared and exclusive errors is exploratory. It does not transfer directly to a budget set by dispute counts.
+
+After seeing the COMET order-first versus MetricX gap crossing we included MetricX order first in the loss comparison. All three had already been evaluated on the same draws. The break-even ratios describe observed deferrals under hypothetical costs. We report paired uncertainty for the count differences between the two order-first policies.
