@@ -1,0 +1,258 @@
+\begin{thebibliography}{28}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Angelopoulos et~al.(2023{\natexlab{a}})Angelopoulos, Bates,
+  Fannjiang, Jordan, and Zrnic}]{angelopoulos2023ppi}
+Anastasios~N. Angelopoulos, Stephen Bates, Clara Fannjiang, Michael~I. Jordan,
+  and Tijana Zrnic. 2023{\natexlab{a}}.
+\newblock \href {https://doi.org/10.1126/science.adi6000} {Prediction-powered
+  inference}.
+\newblock \emph{Science}, 382(6671):669--674.
+
+\bibitem[{Angelopoulos et~al.(2023{\natexlab{b}})Angelopoulos, Duchi, and
+  Zrnic}]{angelopoulos2023ppipp}
+Anastasios~N. Angelopoulos, John~C. Duchi, and Tijana Zrnic.
+  2023{\natexlab{b}}.
+\newblock \href {https://doi.org/10.48550/arXiv.2311.01453} {{PPI++}: Efficient
+  prediction-powered inference}.
+\newblock \emph{arXiv preprint arXiv:2311.01453}.
+
+\bibitem[{Boyeau et~al.(2025)Boyeau, Angelopoulos, Li, Yosef, Malik, and
+  Jordan}]{boyeau2024autoeval}
+Pierre Boyeau, Anastasios~Nikolas Angelopoulos, Tianle Li, Nir Yosef, Jitendra
+  Malik, and Michael~I. Jordan. 2025.
+\newblock \href {https://proceedings.mlr.press/v267/boyeau25a.html} {{AutoEval}
+  done right: Using synthetic data for model evaluation}.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine
+  Learning}, volume 267 of \emph{Proceedings of Machine Learning Research},
+  pages 5276--5290. PMLR.
+
+\bibitem[{Chaganty et~al.(2018)Chaganty, Mussmann, and
+  Liang}]{chaganty2018price}
+Arun Chaganty, Stephen Mussmann, and Percy Liang. 2018.
+\newblock \href {https://doi.org/10.18653/v1/P18-1060} {The price of debiasing
+  automatic metrics in natural language evaluation}.
+\newblock In \emph{Proceedings of the 56th Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}, pages 643--653.
+
+\bibitem[{Deutsch et~al.(2022)Deutsch, Dror, and Roth}]{deutsch2022reexamining}
+Daniel Deutsch, Rotem Dror, and Dan Roth. 2022.
+\newblock \href {https://doi.org/10.18653/v1/2022.naacl-main.442} {Re-examining
+  system-level correlations of automatic summarization evaluation metrics}.
+\newblock In \emph{Proceedings of the 2022 Conference of the North American
+  Chapter of the Association for Computational Linguistics: Human Language
+  Technologies}, pages 6038--6052.
+
+\bibitem[{Fisch et~al.(2024)Fisch, Maynez, Hofer, Dhingra, Globerson, and
+  Cohen}]{fisch2024stratified}
+Adam Fisch, Joshua Maynez, R.~Alex Hofer, Bhuwan Dhingra, Amir Globerson, and
+  William~W. Cohen. 2024.
+\newblock \href {https://doi.org/10.52202/079017-3541} {Stratified
+  prediction-powered inference for effective hybrid evaluation of language
+  models}.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+
+\bibitem[{Franc et~al.(2023)Franc, Prusa, and Voracek}]{franc2023}
+Vojtech Franc, Daniel Prusa, and Vaclav Voracek. 2023.
+\newblock \href {https://www.jmlr.org/papers/v24/21-0048.html} {Optimal
+  strategies for reject option classifiers}.
+\newblock \emph{Journal of Machine Learning Research}, 24.
+
+\bibitem[{Freitag et~al.(2021{\natexlab{a}})Freitag, Foster, Grangier,
+  Ratnakar, Tan, and Macherey}]{freitag2021mqm}
+Markus Freitag, George Foster, David Grangier, Viresh Ratnakar, Qijun Tan, and
+  Wolfgang Macherey. 2021{\natexlab{a}}.
+\newblock \href {https://doi.org/10.1162/tacl_a_00437} {Experts, errors, and
+  context: A large-scale study of human evaluation for machine translation}.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  9:1460--1474.
+
+\bibitem[{Freitag et~al.(2024)Freitag, Mathur, Deutsch, Lo, Avramidis, Rei,
+  Thompson, Blain, Kocmi, Wang, Adelani, Buchicchio, Zerva, and
+  Lavie}]{freitag-etal-2024-llms}
+Markus Freitag, Nitika Mathur, Daniel Deutsch, Chi-Kiu Lo, Eleftherios
+  Avramidis, Ricardo Rei, Brian Thompson, Frederic Blain, Tom Kocmi, Jiayi
+  Wang, David~Ifeoluwa Adelani, Marianna Buchicchio, Chrysoula Zerva, and Alon
+  Lavie. 2024.
+\newblock \href {https://doi.org/10.18653/v1/2024.wmt-1.2} {Are {LLM}s breaking
+  {MT} metrics? results of the {WMT}24 metrics shared task}.
+\newblock In \emph{Proceedings of the Ninth Conference on Machine Translation},
+  pages 47--81, Miami, Florida, USA. Association for Computational Linguistics.
+
+\bibitem[{Freitag et~al.(2023)Freitag, Mathur, Lo, Avramidis, Rei, Thompson,
+  Kocmi, Blain, Deutsch, Stewart, Zerva, Castilho, Lavie, and
+  Foster}]{freitag2023wmt23}
+Markus Freitag, Nitika Mathur, Chi-kiu Lo, Eleftherios Avramidis, Ricardo Rei,
+  Brian Thompson, Tom Kocmi, Frederic Blain, Daniel Deutsch, Craig Stewart,
+  Chrysoula Zerva, Sheila Castilho, Alon Lavie, and George Foster. 2023.
+\newblock \href {https://doi.org/10.18653/v1/2023.wmt-1.51} {Results of {WMT}23
+  metrics shared task: Metrics might be guilty but references are not
+  innocent}.
+\newblock In \emph{Proceedings of the Eighth Conference on Machine
+  Translation}, pages 578--628.
+
+\bibitem[{Freitag et~al.(2022)Freitag, Rei, Mathur, Lo, Stewart, Avramidis,
+  Kocmi, Foster, Lavie, and Martins}]{freitag2022wmt22metrics}
+Markus Freitag, Ricardo Rei, Nitika Mathur, Chi-kiu Lo, Craig Stewart,
+  Eleftherios Avramidis, Tom Kocmi, George Foster, Alon Lavie, and Andr{\'e}
+  F.~T. Martins. 2022.
+\newblock \href {https://doi.org/10.18653/v1/2022.wmt-1.2} {Results of {WMT}22
+  metrics shared task: Stop using {BLEU} -- neural metrics are better and more
+  robust}.
+\newblock In \emph{Proceedings of the Seventh Conference on Machine Translation
+  (WMT)}, pages 46--68.
+
+\bibitem[{Freitag et~al.(2021{\natexlab{b}})Freitag, Rei, Mathur, Lo, Stewart,
+  Foster, Lavie, and Bojar}]{freitag-etal-2021-results}
+Markus Freitag, Ricardo Rei, Nitika Mathur, Chi-kiu Lo, Craig Stewart, George
+  Foster, Alon Lavie, and Ond{\v{r}}ej Bojar. 2021{\natexlab{b}}.
+\newblock \href {https://aclanthology.org/2021.wmt-1.73/} {Results of the
+  {WMT}21 metrics shared task: Evaluating metrics with expert-based human
+  evaluations on {TED} and news domain}.
+\newblock In \emph{Proceedings of the Sixth Conference on Machine Translation},
+  pages 733--774, Online. Association for Computational Linguistics.
+
+\bibitem[{Gao et~al.(2026)Gao, Sicilia, and Shi}]{gao-etal-2026-metrics}
+Mingqi Gao, Anthony Sicilia, and Weiyan Shi. 2026.
+\newblock \href {https://doi.org/10.18653/2026.emnlp-main.827} {Which metrics
+  save the most human annotation? prediction-powered evaluation and
+  meta-evaluation}.
+\newblock In \emph{Proceedings of the 2026 Conference on Empirical Methods in
+  Natural Language Processing}, pages 19215--19254, Budapest, Hungary.
+  Association for Computational Linguistics.
+
+\bibitem[{Juraska et~al.(2024)Juraska, Deutsch, Finkelstein, and
+  Freitag}]{juraska-etal-2024-metricx}
+Juraj Juraska, Daniel Deutsch, Mara Finkelstein, and Markus Freitag. 2024.
+\newblock \href {https://doi.org/10.18653/v1/2024.wmt-1.35} {{M}etric{X}-24:
+  The {G}oogle submission to the {WMT} 2024 metrics shared task}.
+\newblock In \emph{Proceedings of the Ninth Conference on Machine Translation},
+  pages 492--504, Miami, Florida, USA. Association for Computational
+  Linguistics.
+
+\bibitem[{Juraska et~al.(2025)Juraska, Domhan, Finkelstein, Nakagawa, Kovacs,
+  Deutsch, Wang, and Freitag}]{juraska-etal-2025-metricx}
+Juraj Juraska, Tobias Domhan, Mara Finkelstein, Tetsuji Nakagawa, Geza Kovacs,
+  Daniel Deutsch, Pidong Wang, and Markus Freitag. 2025.
+\newblock \href {https://doi.org/10.18653/v1/2025.wmt-1.70} {{M}etric{X}-25 and
+  {G}em{S}pan{E}val: {G}oogle {T}ranslate submissions to the {WMT}25 evaluation
+  shared task}.
+\newblock In \emph{Proceedings of the Tenth Conference on Machine Translation
+  ({WMT})}, pages 957--968, Suzhou, China. Association for Computational
+  Linguistics.
+
+\bibitem[{Juraska et~al.(2023)Juraska, Finkelstein, Deutsch, Siddhant,
+  Mirzazadeh, and Freitag}]{juraska2023metricx23}
+Juraj Juraska, Mara Finkelstein, Daniel Deutsch, Aditya Siddhant, Mehdi
+  Mirzazadeh, and Markus Freitag. 2023.
+\newblock \href {https://doi.org/10.18653/v1/2023.wmt-1.63} {{MetricX}-23: The
+  {Google} submission to the {WMT} 2023 metrics shared task}.
+\newblock In \emph{Proceedings of the Eighth Conference on Machine
+  Translation}, pages 756--767.
+
+\bibitem[{Kocmi et~al.(2021)Kocmi, Federmann, Grundkiewicz, Junczys-Dowmunt,
+  Matsushita, and Menezes}]{kocmi-etal-2021-ship}
+Tom Kocmi, Christian Federmann, Roman Grundkiewicz, Marcin Junczys-Dowmunt,
+  Hitokazu Matsushita, and Arul Menezes. 2021.
+\newblock \href {https://aclanthology.org/2021.wmt-1.57/} {To ship or not to
+  ship: An extensive evaluation of automatic metrics for machine translation}.
+\newblock In \emph{Proceedings of the Sixth Conference on Machine Translation},
+  pages 478--494, Online. Association for Computational Linguistics.
+
+\bibitem[{Lavie et~al.(2025)Lavie, Hanneman, Agrawal, Kanojia, Lo, Zouhar,
+  Blain, Zerva, Avramidis, Deoghare, Sindhujan, Wang, Adelani, Thompson, Kocmi,
+  Freitag, and Deutsch}]{lavie-etal-2025-findings}
+Alon Lavie, Greg Hanneman, Sweta Agrawal, Diptesh Kanojia, Chi-Kiu Lo,
+  Vil{\'e}m Zouhar, Frederic Blain, Chrysoula Zerva, Eleftherios Avramidis,
+  Sourabh Deoghare, Archchana Sindhujan, Jiayi Wang, David~Ifeoluwa Adelani,
+  Brian Thompson, Tom Kocmi, Markus Freitag, and Daniel Deutsch. 2025.
+\newblock \href {https://doi.org/10.18653/v1/2025.wmt-1.24} {Findings of the
+  {WMT}25 shared task on automated translation evaluation systems: Linguistic
+  diversity is challenging and references still help}.
+\newblock In \emph{Proceedings of the Tenth Conference on Machine Translation
+  ({WMT})}, pages 436--483, Suzhou, China. Association for Computational
+  Linguistics.
+
+\bibitem[{Mathur et~al.(2020)Mathur, Baldwin, and
+  Cohn}]{mathur-etal-2020-tangled}
+Nitika Mathur, Timothy Baldwin, and Trevor Cohn. 2020.
+\newblock \href {https://doi.org/10.18653/v1/2020.acl-main.448} {Tangled up in
+  {BLEU}: Reevaluating the evaluation of automatic machine translation
+  evaluation metrics}.
+\newblock In \emph{Proceedings of the 58th Annual Meeting of the {A}ssociation
+  for {C}omputational {L}inguistics}, pages 4984--4997, Online. Association for
+  Computational Linguistics.
+
+\bibitem[{Plackett(1954)}]{plackett1954}
+R.~L. Plackett. 1954.
+\newblock \href {https://doi.org/10.1093/biomet/41.3-4.351} {A reduction
+  formula for normal multivariate integrals}.
+\newblock \emph{Biometrika}, 41(3-4):351--360.
+
+\bibitem[{Popovi{\'c}(2015)}]{popovic-2015-chrf}
+Maja Popovi{\'c}. 2015.
+\newblock \href {https://doi.org/10.18653/v1/W15-3049} {chr{F}: character
+  n-gram {F}-score for automatic {MT} evaluation}.
+\newblock In \emph{Proceedings of the Tenth Workshop on Statistical Machine
+  Translation}, pages 392--395, Lisbon, Portugal. Association for Computational
+  Linguistics.
+
+\bibitem[{Rei et~al.(2022)Rei, C.~de Souza, Alves, Zerva, Farinha, Glushkova,
+  Lavie, Coheur, and Martins}]{rei2022comet}
+Ricardo Rei, Jos{\'e}~G. C.~de Souza, Duarte Alves, Chrysoula Zerva, Ana~C.
+  Farinha, Taisiya Glushkova, Alon Lavie, Luisa Coheur, and Andr{\'e} F.~T.
+  Martins. 2022.
+\newblock \href {https://doi.org/10.18653/v1/2022.wmt-1.52} {{COMET}-22:
+  Unbabel-{IST} 2022 submission for the metrics shared task}.
+\newblock In \emph{Proceedings of the Seventh Conference on Machine Translation
+  (WMT)}, pages 578--585.
+
+\bibitem[{Rei et~al.(2020)Rei, Stewart, Farinha, and
+  Lavie}]{rei-etal-2020-comet}
+Ricardo Rei, Craig Stewart, Ana~C Farinha, and Alon Lavie. 2020.
+\newblock \href {https://doi.org/10.18653/v1/2020.emnlp-main.213} {{COMET}: A
+  neural framework for {MT} evaluation}.
+\newblock In \emph{Proceedings of the 2020 Conference on Empirical Methods in
+  Natural Language Processing ({EMNLP})}, pages 2685--2702, Online. Association
+  for Computational Linguistics.
+
+\bibitem[{Thompson et~al.(2024)Thompson, Mathur, Deutsch, and
+  Khayrallah}]{thompson-etal-2024-improving}
+Brian Thompson, Nitika Mathur, Daniel Deutsch, and Huda Khayrallah. 2024.
+\newblock \href {https://doi.org/10.18653/v1/2024.wmt-1.118} {Improving
+  statistical significance in human evaluation of automatic metrics via soft
+  pairwise accuracy}.
+\newblock In \emph{Proceedings of the Ninth Conference on Machine Translation},
+  pages 1222--1234, Miami, Florida, USA. Association for Computational
+  Linguistics.
+
+\bibitem[{Waudby-Smith and Ramdas(2024)}]{waudby2024estimating}
+Ian Waudby-Smith and Aaditya Ramdas. 2024.
+\newblock Estimating means of bounded random variables by betting.
+\newblock \emph{Journal of the Royal Statistical Society Series B},
+  86(1):1--27.
+
+\bibitem[{Wei et~al.(2022)Wei, Kocmi, and Federmann}]{wei-etal-2022-searching}
+Johnny Wei, Tom Kocmi, and Christian Federmann. 2022.
+\newblock \href {https://doi.org/10.18653/v1/2022.wmt-1.7} {Searching for a
+  higher power in the human evaluation of {MT}}.
+\newblock In \emph{Proceedings of the Seventh Conference on Machine Translation
+  ({WMT})}, pages 129--139, Abu Dhabi, United Arab Emirates (Hybrid).
+  Association for Computational Linguistics.
+
+\bibitem[{Zouhar et~al.(2025)Zouhar, Cui, and Sachan}]{zouhar-etal-2025-select}
+Vil{\'e}m Zouhar, Peng Cui, and Mrinmaya Sachan. 2025.
+\newblock \href {https://doi.org/10.1162/tacl.a.60} {How to select datapoints
+  for efficient human evaluation of {NLG} models?}
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  13:1789--1811.
+
+\bibitem[{Zrnic and Cand{\`e}s(2024)}]{zrnic2024active}
+Tijana Zrnic and Emmanuel~J. Cand{\`e}s. 2024.
+\newblock \href {https://proceedings.mlr.press/v235/zrnic24a.html} {Active
+  statistical inference}.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning}, volume 235 of \emph{Proceedings of Machine Learning Research},
+  pages 62993--63010. PMLR.
+
+\end{thebibliography}
